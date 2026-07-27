@@ -1,0 +1,142 @@
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { useRef, useState } from 'react'
+
+// Define expected search parameters for type safety
+type VerifyOtpSearch = {
+  email?: string
+}
+
+export const Route = createFileRoute('/auth/verifyOtp')({
+  component: VerifyOtp,
+  validateSearch: (search: Record<string, unknown>): VerifyOtpSearch => {
+    return {
+      email: (search.email as string) || '',
+    }
+  },
+})
+
+// Helper function to mask email (e.g., "ayaan@example.com" -> "a***n@example.com")
+function maskEmail(email: string) {
+  if (!email || !email.includes('@')) return email
+  const [name, domain] = email.split('@')
+  if (name.length <= 2) return `${name[0]}*@${domain}`
+  const maskedName = `${name[0]}${'*'.repeat(name.length - 2)}${name[name.length - 1]}`
+  return `${maskedName}@${domain}`
+}
+
+function VerifyOtp() {
+  const navigate = useNavigate()
+  const { email } = Route.useSearch()
+  
+  // 6 separate character inputs
+  const [otpDigits, setOtpDigits] = useState<string[]>(Array(6).fill(''))
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([])
+
+  // Handle keypress & auto-advance
+  const handleChange = (index: number, value: string) => {
+    if (!/^\d*$/.test(value)) return // Numbers only
+
+    const newDigits = [...otpDigits]
+    // Take only the last entered digit
+    newDigits[index] = value.slice(-1)
+    setOtpDigits(newDigits)
+
+    // Move focus to next input if digit entered
+    if (value && index < 5) {
+      inputRefs.current[index + 1]?.focus()
+    }
+  }
+
+  // Handle backspace navigation
+  const handleKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Backspace' && !otpDigits[index] && index > 0) {
+      inputRefs.current[index - 1]?.focus()
+    }
+  }
+
+  // Handle pasting full 6-digit OTP
+  const handlePaste = (e: React.ClipboardEvent) => {
+    e.preventDefault()
+    const pastedData = e.clipboardData.getData('text').trim().slice(0, 6)
+    if (!/^\d+$/.test(pastedData)) return
+
+    const digits = pastedData.split('')
+    const newDigits = [...otpDigits]
+
+    digits.forEach((digit, i) => {
+      if (i < 6) newDigits[i] = digit
+    })
+
+    setOtpDigits(newDigits)
+    // Focus last pasted or next empty slot
+    const targetIndex = Math.min(digits.length, 5)
+    inputRefs.current[targetIndex]?.focus()
+  }
+
+  const handleVerify = (e: React.FormEvent) => {
+    e.preventDefault()
+    const fullOtp = otpDigits.join('')
+    if (fullOtp.length < 6) return
+
+    console.log(`Verifying OTP ${fullOtp} for ${email}`)
+    navigate({ to: '/public/Menu' })
+  }
+
+  return (
+    <div className="flex min-h-screen lg:min-h-[70vh] flex-col items-center justify-center p-4">
+      <div className="bg-black w-full max-w-md p-8 md:p-12 text-white flex flex-col items-center text-center gap-6 border border-white/10">
+        <h1 className="text-4xl font-serif">Enter OTP</h1>
+
+        <p className="text-base leading-relaxed text-gray-300">
+          We sent a 6-digit verification code to{' '}
+          <span className="font-mono text-white font-semibold underline decoration-white/40">
+            {maskEmail(email || '')}
+          </span>
+        </p>
+
+        <form onSubmit={handleVerify} className="w-full flex flex-col gap-6 text-left mt-2">
+          <div className="flex flex-col gap-2">
+            <label className="text-xs uppercase tracking-widest text-gray-400 font-medium text-center">
+              Verification Code
+            </label>
+
+            {/* Modern 6-Segment Digit Inputs */}
+            <div className="flex items-center justify-between gap-2 my-2" onPaste={handlePaste}>
+              {otpDigits.map((digit, idx) => (
+                <input
+                  key={idx}
+                  ref={(el) => { inputRefs.current[idx] = el }}
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={1}
+                  value={digit}
+                  onChange={(e) => handleChange(idx, e.target.value)}
+                  onKeyDown={(e) => handleKeyDown(idx, e)}
+                  className="w-12 h-14 bg-transparent border border-white/40 text-center font-mono text-2xl font-semibold text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            <button
+              type="submit"
+              disabled={otpDigits.join('').length < 6}
+              className="border cursor-pointer border-white px-8 py-3 text-center hover:bg-white hover:text-black disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed transition-colors w-full uppercase tracking-wider text-sm font-medium"
+            >
+              Verify & Sign In
+            </button>
+
+            <button
+              type="button"
+              onClick={() => window.history.back()}
+              className="texwt-xs text-gray-400 underline hover:text-white transition-colors text-center cursor-pointer"
+            >
+              Change Email
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
