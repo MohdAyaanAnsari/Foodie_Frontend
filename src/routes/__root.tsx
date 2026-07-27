@@ -1,6 +1,4 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-import Footer from '../components/Footer'
-import Header from '../components/Header'
+import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
 
 import appCss from '../styles.css?url'
 
@@ -37,10 +35,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
       </head>
-      <body className="font-sans antialiased [overflow-wrap:anywhere] bg-cover bg-center bg-no-repeat min-h-screen p-0 lg:p-10" style={{ backgroundImage: "url('/body.jpg')" }}>
-          <Header />
-          {children}
-          <Footer />
+      <body className="font-sans antialiased wrap-anywhere bg-cover bg-center bg-no-repeat min-h-screen" style={{ backgroundImage: "url('/body.jpg')" }}>
+          <Outlet />
         <Scripts />
       </body>
     </html>
