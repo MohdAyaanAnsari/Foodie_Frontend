@@ -6,19 +6,18 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const toggleSidebar = () => setIsOpen(!isOpen)
 
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
   const navLinks = [
-    { to: "/About", label: "About" },
-    { to: "/Menu", label: "Menu" },
-    { to: "/OrderOnline", label: "Order Online" },
-    { to: "/BookATable", label: "Book a Table" },
-    { to: "/Contact", label: "Contact" },
+    { to: "/public/About", label: "About" },
+    { to: "/public/Menu", label: "Menu" },
+    { to: "/public/BookATable", label: "Book a Table" },
+    { to: "/public/Contact", label: "Contact" },
   ]
 
   // Helper function to handle Contact scroll vs normal navigation
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, to: string) => {
-    if (to === "/Contact") {
+    if (to === "/public/Contact") {
       e.preventDefault()
       window.scrollTo({
         top: document.documentElement.scrollHeight,
@@ -35,7 +34,7 @@ export default function Header() {
       <header className="sticky top-0 z-50 bg-black text-white px-8 backdrop-blur-lg border-b border-white/10">
         <nav className="page-wrap flex items-center justify-between py-3 sm:py-4">
           <h2 className="m-0 text-base font-semibold tracking-tight">
-            <Link to="/" className="text-2xl font-bold px-2">Foodie</Link>
+            <Link to="/public" className="text-2xl font-bold px-2">Foodie</Link>
           </h2>
 
           {/* Desktop Menu */}
@@ -51,23 +50,31 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
+            <button
+              onClick={() => navigate({ to: '/public/Cart' })}
+              className="cursor-pointer p-1 hover:bg-white/10 rounded-md transition"
+              aria-label="Cart"
+            >
+              <ShoppingCart size={24} />
+            </button>
             <Link to="/auth/Register" className="px-4 py-2 bg-white text-black rounded font-medium hover:bg-gray-200 transition">
               Register
             </Link>
           </div>
 
-          {/* Mobile Toggle */}
-          <div className="md:hidden">
-
+          {/* Mobile Navigation Icons */}
+          <div className="flex items-center gap-2 md:hidden">
             <button
-              onClick={()=>navigate({to: '/Cart'})}
-              className="md:hidden cursor-pointer p-1 hover:bg-white/10 rounded-md transition"
+              onClick={() => navigate({ to: '/public/Cart' })}
+              className="cursor-pointer p-1 hover:bg-white/10 rounded-md transition"
+              aria-label="Cart"
             >
-              {isOpen ? <X size={24} /> : <ShoppingCart size={24} />}
+              <ShoppingCart size={24} />
             </button>
             <button
               onClick={toggleSidebar}
-              className="md:hidden cursor-pointer p-1 hover:bg-white/10 rounded-md transition"
+              className="cursor-pointer p-1 hover:bg-white/10 rounded-md transition"
+              aria-label="Toggle Menu"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -75,22 +82,27 @@ export default function Header() {
         </nav>
       </header>
 
-      {/* Overlay */}
+      {/* Backdrop Overlay (Blurs content & closes sidebar on click) */}
       <div
-        className={`fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity duration-300 sm:hidden ${isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-          }`}
-        onClick={toggleSidebar}
+        className={`fixed inset-0 z-40 bg-black/70 backdrop-blur-md transition-all duration-300 ${
+          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={() => setIsOpen(false)}
       />
 
-      {/* Sidebar */}
+      {/* Sidebar Drawer */}
       <aside
-        className={`fixed top-0 right-0 z-50 h-full w-64 bg-black border-l border-white/10 transform transition-transform duration-300 md:hidden flex flex-col justify-between ${isOpen ? "translate-x-0" : "translate-x-full"
-          }`}
+        className={`fixed top-0 right-0 z-50 h-full w-64 bg-black border-l border-white/10 transform transition-transform duration-300 flex flex-col justify-between ${
+          isOpen ? "translate-x-0" : "translate-x-full"
+        }`}
       >
         <div className="flex flex-col p-6 gap-8">
           <div className="flex justify-between items-center">
             <span className="text-white font-bold text-xl">Menu</span>
-            <button onClick={toggleSidebar} className="text-gray-400 hover:text-white">
+            <button 
+              onClick={() => setIsOpen(false)} 
+              className="text-gray-400 hover:text-white cursor-pointer"
+            >
               <X size={24} />
             </button>
           </div>
