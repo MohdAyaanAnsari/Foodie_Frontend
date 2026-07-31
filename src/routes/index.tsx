@@ -11,4 +11,3 @@ function RouteComponent() {
 }
 
 
-hello world
