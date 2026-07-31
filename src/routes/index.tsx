@@ -9,3 +9,6 @@ function RouteComponent() {
     const navigate = useNavigate();
     navigate({ to: '/public' })
 }
+
+
+hello world
