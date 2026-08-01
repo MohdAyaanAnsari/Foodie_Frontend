@@ -1,193 +1,154 @@
-Welcome to your new TanStack Start app! 
+<div align="center">
 
-# Getting Started
+# 🍽️ Foodie
 
-To run this application:
+**A modern, elegant restaurant web experience — browse the menu, book a table, order online, and check out, all in one sleek black-and-white interface.**
+
+[![React](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
+[![TanStack Start](https://img.shields.io/badge/TanStack-Start-FF4154?style=for-the-badge&logo=react-query&logoColor=white)](https://tanstack.com/start)
+[![TanStack Router](https://img.shields.io/badge/TanStack-Router-FF4154?style=for-the-badge&logo=react-query&logoColor=white)](https://tanstack.com/router)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
+
+</div>
+
+---
+
+## ✨ Overview
+
+**Foodie** is a fully file-routed restaurant frontend built with **TanStack Start**, **TanStack Router**, and **Tailwind CSS v4**. It features a bold, high-contrast black-and-white design language, smooth page transitions, and a complete flow from *browsing the menu* → *booking a table* → *placing an order* → *checking out*, plus a passwordless OTP authentication flow.
+
+## 🧭 Features
+
+| Area | Description |
+|---|---|
+| 🏠 **Landing Page** | Hero section with tagline and quick call-to-action into the menu |
+| 📖 **Menu** | Paginated dish grid, ready to be wired up to a real API |
+| 🪑 **Book a Table** | Reservation form (guests, date, time) with a contact section |
+| 🛍️ **Order Online** | Category-based online ordering experience |
+| 🛒 **Cart** | Live subtotal/total calculation for selected items |
+| ℹ️ **About** | Story-driven layout with alternating text and image bands |
+| 🔐 **Auth** | Email + 6-digit OTP flow for both **Login** and **Register**, with auto-advancing OTP inputs and masked email display |
+| 📱 **Responsive Header/Footer** | Collapsible mobile nav, social links, and store hours |
+
+## 🛠️ Tech Stack
+
+- **[React 19](https://react.dev)** — UI library
+- **[TanStack Start](https://tanstack.com/start)** — full-stack React framework
+- **[TanStack Router](https://tanstack.com/router)** — type-safe, file-based routing
+- **[Tailwind CSS v4](https://tailwindcss.com)** — utility-first styling
+- **[Lucide](https://lucide.dev) / [React Icons](https://react-icons.github.io/react-icons/)** — iconography
+- **[Vite 8](https://vitejs.dev)** — build tooling & dev server
+- **[Vitest](https://vitest.dev)** + **Testing Library** — testing
+
+## 📂 Project Structure
+
+```
+foodie/
+├── public/                    # Static images
+├── src/
+│   ├── components/
+│   │   ├── Header.tsx         # Responsive nav bar
+│   │   └── Footer.tsx         # Footer with hours, address & socials
+│   ├── routes/
+│   │   ├── __root.tsx         # Root layout / shell
+│   │   ├── auth/
+│   │   │   ├── login.tsx      # Email login → sends OTP
+│   │   │   ├── Register.tsx   # Registration → sends OTP
+│   │   │   └── verifyOtp.tsx  # 6-digit OTP verification
+│   │   └── public/
+│   │       ├── index.tsx      # Landing page
+│   │       ├── About.tsx      # About page
+│   │       ├── Menu.tsx       # Menu grid with pagination
+│   │       ├── BookATable.tsx # Reservation form
+│   │       ├── OrderOnline.tsx
+│   │       └── Cart.tsx       # Cart summary
+│   ├── router.tsx
+│   └── styles.css             # Tailwind entry point
+├── package.json
+└── vite.config.ts
+```
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **Node.js** ≥ 18
+- **npm**, **pnpm**, or **bun**
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/<your-username>/foodie.git
+cd foodie
+
+# Install dependencies
 npm install
+```
+
+### Development
+
+```bash
 npm run dev
 ```
 
-# Building For Production
+The app will be available at **http://localhost:3000**.
 
-To build this application for production:
+### Build for Production
 
 ```bash
 npm run build
+npm run preview
 ```
 
-## Testing
-
-This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
+### Run Tests
 
 ```bash
 npm run test
 ```
 
-## Styling
+## 🧩 Adding a Route
 
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
+Routes are file-based, powered by `@tanstack/router-plugin`. Add a file under `src/routes/`, and the route tree is generated automatically:
 
-### Removing Tailwind CSS
-
-If you prefer not to use Tailwind CSS:
-
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Uninstall the packages: `npm install @tailwindcss/vite tailwindcss -D`
-
-
-
-## Routing
-
-This project uses [TanStack Router](https://tanstack.com/router) with file-based routing. Routes are managed as files in `src/routes`.
-
-### Adding A Route
-
-To add a new route to your application just add a new file in the `./src/routes` directory.
-
-TanStack will automatically generate the content of the route file for you.
-
-Now that you have two routes you can use a `Link` component to navigate between them.
-
-### Adding Links
-
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
-
-```tsx
-import { Link } from "@tanstack/react-router";
+```bash
+npm run generate-routes
 ```
 
-Then anywhere in your JSX you can use it like so:
-
 ```tsx
-<Link to="/about">About</Link>
+import { Link } from '@tanstack/react-router'
+
+<Link to="/public/Menu">View Menu</Link>
 ```
 
-This will create a link that will navigate to the `/about` route.
+## 🗺️ Roadmap
 
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
+- [ ] Connect `Menu` and `OrderOnline` to a real backend/API
+- [ ] Persist cart state (context or store)
+- [ ] Wire up OTP verification to a real email/SMS provider
+- [ ] Add payment integration to checkout
+- [ ] Table reservation confirmation & availability logic
 
-### Using A Layout
+## 🤝 Contributing
 
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you render `{children}` in the `shellComponent`.
+Contributions, issues, and feature requests are welcome!
 
-Here is an example layout that includes a header:
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-```tsx
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+## 📄 License
 
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'My App' },
-    ],
-  }),
-  shellComponent: ({ children }) => (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <header>
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-          </nav>
-        </header>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  ),
-})
-```
+This project is available under the **MIT License**.
 
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
+---
 
-## Server Functions
+<div align="center">
 
-TanStack Start provides server functions that allow you to write server-side code that seamlessly integrates with your client components.
+Built with 🖤 using **TanStack Start**
 
-```tsx
-import { createServerFn } from '@tanstack/react-start'
-
-const getServerTime = createServerFn({
-  method: 'GET',
-}).handler(async () => {
-  return new Date().toISOString()
-})
-
-// Use in a component
-function MyComponent() {
-  const [time, setTime] = useState('')
-  
-  useEffect(() => {
-    getServerTime().then(setTime)
-  }, [])
-  
-  return <div>Server time: {time}</div>
-}
-```
-
-## API Routes
-
-You can create API routes by using the `server` property in your route definitions:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-import { json } from '@tanstack/react-start'
-
-export const Route = createFileRoute('/api/hello')({
-  server: {
-    handlers: {
-      GET: () => json({ message: 'Hello, World!' }),
-    },
-  },
-})
-```
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/people')({
-  loader: async () => {
-    const response = await fetch('https://swapi.dev/api/people')
-    return response.json()
-  },
-  component: PeopleComponent,
-})
-
-function PeopleComponent() {
-  const data = Route.useLoaderData()
-  return (
-    <ul>
-      {data.results.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
-    </ul>
-  )
-}
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-# Demo files
-
-Files prefixed with `demo` can be safely deleted. They are there to provide a starting point for you to play around with the features you've installed.
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
-
-For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+</div>
