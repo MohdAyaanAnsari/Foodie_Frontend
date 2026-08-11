@@ -1,19 +1,15 @@
-<div align="center">✦ FOODIE ✦
+<div align="center">
 
-THE ART OF DINING, REIMAGINED.
+# 🍽️ Foodie
 
-A sophisticated restaurant experience designed to make every interaction feel as refined as the food — discover the menu, reserve your table, order your favorites, and enjoy a seamless checkout.
+**A modern, elegant restaurant web experience — browse the menu, book a table, order online, and check out, all in one sleek black-and-white interface.**
 
-<br>BUILT WITH
-
-""React" (https://img.shields.io/badge/React_19-111111?style=for-the-badge&logo=react&logoColor=white)" (https://react.dev)
-""TanStack Start" (https://img.shields.io/badge/TanStack_Start-111111?style=for-the-badge&logo=react&logoColor=white)" (https://tanstack.com/start)
-""TanStack Router" (https://img.shields.io/badge/TanStack_Router-111111?style=for-the-badge&logo=react&logoColor=white)" (https://tanstack.com/router)
-""Tailwind CSS" (https://img.shields.io/badge/Tailwind_CSS_v4-111111?style=for-the-badge&logo=tailwindcss&logoColor=white)" (https://tailwindcss.com)
-""TypeScript" (https://img.shields.io/badge/TypeScript_6-111111?style=for-the-badge&logo=typescript&logoColor=white)" (https://www.typescriptlang.org)
-""Vite" (https://img.shields.io/badge/Vite_8-111111?style=for-the-badge&logo=vite&logoColor=white)" (https://vitejs.dev)
-
-<br>"DISCOVER" · "RESERVE" · "ORDER" · "ENJOY"
+[![React](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
+[![TanStack Start](https://img.shields.io/badge/TanStack-Start-FF4154?style=for-the-badge&logo=react-query&logoColor=white)](https://tanstack.com/start)
+[![TanStack Router](https://img.shields.io/badge/TanStack-Router-FF4154?style=for-the-badge&logo=react-query&logoColor=white)](https://tanstack.com/router)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
 
 </div>
 ---
