@@ -9,21 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as PublicRouteRouteImport } from './routes/public/route'
-import { Route as AuthRouteRouteImport } from './routes/auth/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as PublicIndexRouteImport } from './routes/public/index'
-import { Route as PublicMenuRouteImport } from './routes/public/Menu'
-import { Route as PublicCartRouteImport } from './routes/public/Cart'
-import { Route as PublicBookATableRouteImport } from './routes/public/BookATable'
-import { Route as PublicAboutRouteImport } from './routes/public/About'
-import { Route as AuthVerifyOtpRouteImport } from './routes/auth/verifyOtp'
-import { Route as AuthLoginRouteImport } from './routes/auth/login'
+import { Route as AuthRouteRouteImport } from './routes/auth/route'
+import { Route as PublicRouteRouteImport } from './routes/public/route'
 import { Route as AuthRegisterRouteImport } from './routes/auth/Register'
+import { Route as AuthLoginRouteImport } from './routes/auth/login'
+import { Route as AuthVerifyOtpRouteImport } from './routes/auth/verifyOtp'
+import { Route as PublicIndexRouteImport } from './routes/public/index'
+import { Route as PublicAboutRouteImport } from './routes/public/About'
+import { Route as PublicBookATableRouteImport } from './routes/public/BookATable'
+import { Route as PublicCartRouteImport } from './routes/public/Cart'
+import { Route as PublicMenuRouteImport } from './routes/public/Menu'
+import { Route as PublicDishesMenuRouteImport } from './routes/public/dishes/$menu'
 
-const PublicRouteRoute = PublicRouteRouteImport.update({
-  id: '/public',
-  path: '/public',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRouteRoute = AuthRouteRouteImport.update({
@@ -31,39 +32,14 @@ const AuthRouteRoute = AuthRouteRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const PublicRouteRoute = PublicRouteRouteImport.update({
+  id: '/public',
+  path: '/public',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PublicIndexRoute = PublicIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => PublicRouteRoute,
-} as any)
-const PublicMenuRoute = PublicMenuRouteImport.update({
-  id: '/Menu',
-  path: '/Menu',
-  getParentRoute: () => PublicRouteRoute,
-} as any)
-const PublicCartRoute = PublicCartRouteImport.update({
-  id: '/Cart',
-  path: '/Cart',
-  getParentRoute: () => PublicRouteRoute,
-} as any)
-const PublicBookATableRoute = PublicBookATableRouteImport.update({
-  id: '/BookATable',
-  path: '/BookATable',
-  getParentRoute: () => PublicRouteRoute,
-} as any)
-const PublicAboutRoute = PublicAboutRouteImport.update({
-  id: '/About',
-  path: '/About',
-  getParentRoute: () => PublicRouteRoute,
-} as any)
-const AuthVerifyOtpRoute = AuthVerifyOtpRouteImport.update({
-  id: '/verifyOtp',
-  path: '/verifyOtp',
+const AuthRegisterRoute = AuthRegisterRouteImport.update({
+  id: '/Register',
+  path: '/Register',
   getParentRoute: () => AuthRouteRoute,
 } as any)
 const AuthLoginRoute = AuthLoginRouteImport.update({
@@ -71,10 +47,40 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AuthRouteRoute,
 } as any)
-const AuthRegisterRoute = AuthRegisterRouteImport.update({
-  id: '/Register',
-  path: '/Register',
+const AuthVerifyOtpRoute = AuthVerifyOtpRouteImport.update({
+  id: '/verifyOtp',
+  path: '/verifyOtp',
   getParentRoute: () => AuthRouteRoute,
+} as any)
+const PublicIndexRoute = PublicIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicAboutRoute = PublicAboutRouteImport.update({
+  id: '/About',
+  path: '/About',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicBookATableRoute = PublicBookATableRouteImport.update({
+  id: '/BookATable',
+  path: '/BookATable',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicCartRoute = PublicCartRouteImport.update({
+  id: '/Cart',
+  path: '/Cart',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicMenuRoute = PublicMenuRouteImport.update({
+  id: '/Menu',
+  path: '/Menu',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicDishesMenuRoute = PublicDishesMenuRouteImport.update({
+  id: '/dishes/$menu',
+  path: '/dishes/$menu',
+  getParentRoute: () => PublicRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/public/Cart': typeof PublicCartRoute
   '/public/Menu': typeof PublicMenuRoute
   '/public/': typeof PublicIndexRoute
+  '/public/dishes/$menu': typeof PublicDishesMenuRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/public/Cart': typeof PublicCartRoute
   '/public/Menu': typeof PublicMenuRoute
   '/public': typeof PublicIndexRoute
+  '/public/dishes/$menu': typeof PublicDishesMenuRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   '/public/Cart': typeof PublicCartRoute
   '/public/Menu': typeof PublicMenuRoute
   '/public/': typeof PublicIndexRoute
+  '/public/dishes/$menu': typeof PublicDishesMenuRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -130,6 +139,7 @@ export interface FileRouteTypes {
     | '/public/Cart'
     | '/public/Menu'
     | '/public/'
+    | '/public/dishes/$menu'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -142,6 +152,7 @@ export interface FileRouteTypes {
     | '/public/Cart'
     | '/public/Menu'
     | '/public'
+    | '/public/dishes/$menu'
   id:
     | '__root__'
     | '/'
@@ -155,6 +166,7 @@ export interface FileRouteTypes {
     | '/public/Cart'
     | '/public/Menu'
     | '/public/'
+    | '/public/dishes/$menu'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -165,11 +177,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/public': {
-      id: '/public'
-      path: '/public'
-      fullPath: '/public'
-      preLoaderRoute: typeof PublicRouteRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -179,53 +191,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/public': {
+      id: '/public'
+      path: '/public'
+      fullPath: '/public'
+      preLoaderRoute: typeof PublicRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/public/': {
-      id: '/public/'
-      path: '/'
-      fullPath: '/public/'
-      preLoaderRoute: typeof PublicIndexRouteImport
-      parentRoute: typeof PublicRouteRoute
-    }
-    '/public/Menu': {
-      id: '/public/Menu'
-      path: '/Menu'
-      fullPath: '/public/Menu'
-      preLoaderRoute: typeof PublicMenuRouteImport
-      parentRoute: typeof PublicRouteRoute
-    }
-    '/public/Cart': {
-      id: '/public/Cart'
-      path: '/Cart'
-      fullPath: '/public/Cart'
-      preLoaderRoute: typeof PublicCartRouteImport
-      parentRoute: typeof PublicRouteRoute
-    }
-    '/public/BookATable': {
-      id: '/public/BookATable'
-      path: '/BookATable'
-      fullPath: '/public/BookATable'
-      preLoaderRoute: typeof PublicBookATableRouteImport
-      parentRoute: typeof PublicRouteRoute
-    }
-    '/public/About': {
-      id: '/public/About'
-      path: '/About'
-      fullPath: '/public/About'
-      preLoaderRoute: typeof PublicAboutRouteImport
-      parentRoute: typeof PublicRouteRoute
-    }
-    '/auth/verifyOtp': {
-      id: '/auth/verifyOtp'
-      path: '/verifyOtp'
-      fullPath: '/auth/verifyOtp'
-      preLoaderRoute: typeof AuthVerifyOtpRouteImport
+    '/auth/Register': {
+      id: '/auth/Register'
+      path: '/Register'
+      fullPath: '/auth/Register'
+      preLoaderRoute: typeof AuthRegisterRouteImport
       parentRoute: typeof AuthRouteRoute
     }
     '/auth/login': {
@@ -235,12 +212,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof AuthRouteRoute
     }
-    '/auth/Register': {
-      id: '/auth/Register'
-      path: '/Register'
-      fullPath: '/auth/Register'
-      preLoaderRoute: typeof AuthRegisterRouteImport
+    '/auth/verifyOtp': {
+      id: '/auth/verifyOtp'
+      path: '/verifyOtp'
+      fullPath: '/auth/verifyOtp'
+      preLoaderRoute: typeof AuthVerifyOtpRouteImport
       parentRoute: typeof AuthRouteRoute
+    }
+    '/public/': {
+      id: '/public/'
+      path: '/'
+      fullPath: '/public/'
+      preLoaderRoute: typeof PublicIndexRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/public/About': {
+      id: '/public/About'
+      path: '/About'
+      fullPath: '/public/About'
+      preLoaderRoute: typeof PublicAboutRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/public/BookATable': {
+      id: '/public/BookATable'
+      path: '/BookATable'
+      fullPath: '/public/BookATable'
+      preLoaderRoute: typeof PublicBookATableRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/public/Cart': {
+      id: '/public/Cart'
+      path: '/Cart'
+      fullPath: '/public/Cart'
+      preLoaderRoute: typeof PublicCartRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/public/Menu': {
+      id: '/public/Menu'
+      path: '/Menu'
+      fullPath: '/public/Menu'
+      preLoaderRoute: typeof PublicMenuRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/public/dishes/$menu': {
+      id: '/public/dishes/$menu'
+      path: '/dishes/$menu'
+      fullPath: '/public/dishes/$menu'
+      preLoaderRoute: typeof PublicDishesMenuRouteImport
+      parentRoute: typeof PublicRouteRoute
     }
   }
 }
@@ -267,6 +286,7 @@ interface PublicRouteRouteChildren {
   PublicCartRoute: typeof PublicCartRoute
   PublicMenuRoute: typeof PublicMenuRoute
   PublicIndexRoute: typeof PublicIndexRoute
+  PublicDishesMenuRoute: typeof PublicDishesMenuRoute
 }
 
 const PublicRouteRouteChildren: PublicRouteRouteChildren = {
@@ -275,6 +295,7 @@ const PublicRouteRouteChildren: PublicRouteRouteChildren = {
   PublicCartRoute: PublicCartRoute,
   PublicMenuRoute: PublicMenuRoute,
   PublicIndexRoute: PublicIndexRoute,
+  PublicDishesMenuRoute: PublicDishesMenuRoute,
 }
 
 const PublicRouteRouteWithChildren = PublicRouteRoute._addFileChildren(
