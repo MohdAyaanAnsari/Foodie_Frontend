@@ -72,7 +72,7 @@ function DishesPage() {
                         <div
                             className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                             style={{
-                                backgroundImage: `url(${dish.image})`,
+                                backgroundImage: `url(${dish.image_url})`,
                             }}
                         />
 
