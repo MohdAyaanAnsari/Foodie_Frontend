@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { addToCart } from "@/api/cart";
 
 import type { Dishes } from "#/types/dishes";
 import { categoryApiMap } from "../Menu";
@@ -14,6 +15,26 @@ function DishesPage() {
     const [dishes, setDishes] = useState<Dishes[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+
+    const handleAddToCart = async (dishId: number) => {
+        try {
+            // Replace this with your auth state
+            const userId = 2;
+
+            const res = await addToCart({
+                user_id: userId,
+                dish_id: dishId,
+                quantity: 1,
+            });
+
+            console.log(res.message);
+            alert("Dish added to cart!");
+        } catch (err) {
+            console.error(err);
+            alert("Failed to add dish to cart");
+        }
+    };
 
     useEffect(() => {
         const fetchDishes = async () => {
@@ -95,6 +116,16 @@ function DishesPage() {
                             <p className="text-xs text-gray-400 line-clamp-2 transform translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
                                 {dish.description}
                             </p>
+
+                            <button
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleAddToCart(dish.id);
+                                }}
+                                className="mt-2 w-full rounded-md bg-white text-black py-2 font-semibold hover:bg-gray-200 transition"
+                            >
+                                Add to Cart
+                            </button>
                         </div>
                     </div>
                 ))}
