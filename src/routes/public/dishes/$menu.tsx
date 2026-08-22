@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { addToCart } from "@/api/cart";
+import { toast } from 'sonner'
 
 import type { Dishes } from "#/types/dishes";
 import { categoryApiMap } from "../Menu";
@@ -18,23 +19,21 @@ function DishesPage() {
 
 
     const handleAddToCart = async (dishId: number) => {
-        try {
-            // Replace this with your auth state
-            const userId = 2;
+        const userId = 2
 
-            const res = await addToCart({
+        toast.promise(
+            addToCart({
                 user_id: userId,
                 dish_id: dishId,
                 quantity: 1,
-            });
-
-            console.log(res.message);
-            alert("Dish added to cart!");
-        } catch (err) {
-            console.error(err);
-            alert("Failed to add dish to cart");
-        }
-    };
+            }),
+            {
+                loading: 'Adding dish to cart...',
+                success: (res) => res?.message || 'Dish added to cart!',
+                error: 'Failed to add dish to cart',
+            }
+        )
+    }
 
     useEffect(() => {
         const fetchDishes = async () => {
