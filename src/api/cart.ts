@@ -1,5 +1,5 @@
 import api from "./base";
-import type { AddToCartPayload, AddToCartResponse } from "../types/cart";
+import type { AddToCartPayload, AddToCartResponse, CartResponse } from "../types/cart";
 
 
 export const addToCart = async (
@@ -11,4 +11,16 @@ export const addToCart = async (
   );
 
   return response.data;
+};
+
+
+
+export const getCart = async (
+    userId: number
+): Promise<CartResponse> => {
+    const response = await api.get<CartResponse>(
+        `/carts/${userId}`
+    );
+
+    return response.data;
 };
