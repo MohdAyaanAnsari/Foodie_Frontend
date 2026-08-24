@@ -1,31 +1,22 @@
 import { useEffect, useState } from "react";
-import {
-  Minus,
-  Plus,
-  ShoppingCart,
-} from "lucide-react";
+import { Minus, Plus, ShoppingCart } from "lucide-react";
 import { toast } from "sonner";
-
 import {
   addToCart,
-  getCart,
   removeCartItem,
   updateCartItem,
 } from "@/api/cart";
-
 
 interface CartControlsProps {
   userId: number;
   dishId: number;
   cartItemId?: number;
   quantity?: number;
-
   onChange?: (
     quantity: number,
     cartItemId?: number
   ) => void;
 }
-
 
 export default function CartControls({
   userId,
@@ -34,300 +25,167 @@ export default function CartControls({
   quantity = 0,
   onChange,
 }: CartControlsProps) {
-
   const [qty, setQty] = useState(quantity);
   const [currentCartItemId, setCurrentCartItemId] =
     useState<number | undefined>(cartItemId);
-
   const [loading, setLoading] = useState(false);
 
-
-  /*
-  |--------------------------------------------------------------------------
-  | FETCH CURRENT CART ITEM
-  |--------------------------------------------------------------------------
-  */
+  // Sync with parent state
+  useEffect(() => {
+    setQty(quantity);
+  }, [quantity]);
 
   useEffect(() => {
-
-    const fetchCartQuantity = async () => {
-
-      try {
-
-        const response = await getCart(userId);
-
-        const cartItem = response.data.find(
-          (item) => item.dish_id === dishId
-        );
-
-        if (cartItem) {
-
-          const currentQuantity =
-            Number(cartItem.quantity);
-
-          const currentItemId =
-            Number(cartItem.cart_item_id);
-
-          setQty(currentQuantity);
-
-          setCurrentCartItemId(currentItemId);
-
-          onChange?.(
-            currentQuantity,
-            currentItemId
-          );
-
-        } else {
-
-          setQty(0);
-          setCurrentCartItemId(undefined);
-
-          onChange?.(0, undefined);
-        }
-
-      } catch (error) {
-
-        console.error(
-          "Failed to fetch cart:",
-          error
-        );
-      }
-    };
-
-
-    fetchCartQuantity();
-
-  }, [userId, dishId]);
-
-
-  /*
-  |--------------------------------------------------------------------------
-  | ADD / INCREASE
-  |--------------------------------------------------------------------------
-  */
+    setCurrentCartItemId(cartItemId);
+  }, [cartItemId]);
 
   const handleAdd = async () => {
-  if (loading) return;
+    if (loading) return;
 
-  try {
-    setLoading(true);
+    try {
+      setLoading(true);
 
-    const promise = addToCart({
-      user_id: userId,
-      dish_id: dishId,
-      quantity: 1,
-    });
+      // First Add
+      if (!currentCartItemId) {
+        const promise = addToCart({
+          user_id: userId,
+          dish_id: dishId,
+          quantity: 1,
+        });
 
-    toast.promise(promise, {
-      loading:
-        qty === 0
-          ? "Adding to cart..."
-          : "Increasing quantity...",
+        toast.promise(promise, {
+          loading: "Adding to cart...",
+          success: "Dish added to cart",
+          error: "Failed to add dish",
+        });
 
-      success:
-        qty === 0
-          ? "Dish added to cart"
-          : "Quantity increased",
+        const response = await promise;
 
-      error: "Failed to update cart",
-    });
+        const item = response.data.find(
+          (cartItem: any) =>
+            Number(cartItem.dish_id) === Number(dishId)
+        );
 
-    const response = await promise;
+        if (!item) {
+          throw new Error("Cart item not found");
+        }
 
-    // Find THIS dish in the updated cart
-    const updatedItem = response.data.find(
-      (item) =>
-        Number(item.dish_id) === Number(dishId)
-    );
+        const newQty = Number(item.quantity);
+        const newCartItemId = Number(item.cart_item_id);
 
-    if (!updatedItem) {
-      throw new Error(
-        "Updated cart item not found"
-      );
-    }
+        setQty(newQty);
+        setCurrentCartItemId(newCartItemId);
 
-    const newQty = Number(
-      updatedItem.quantity
-    );
+        onChange?.(newQty, newCartItemId);
 
-    const newCartItemId = Number(
-      updatedItem.cart_item_id
-    );
+        return;
+      }
 
-    // IMPORTANT: update both states
-    setQty(newQty);
+      // Increase quantity
+      const newQty = qty + 1;
 
-    setCurrentCartItemId(
-      newCartItemId
-    );
-
-    // Notify parent
-    onChange?.(
-      newQty,
-      newCartItemId
-    );
-
-  } catch (error) {
-    console.error(
-      "Add cart error:",
-      error
-    );
-  } finally {
-    setLoading(false);
-  }
-};
-
-
-  /*
-  |--------------------------------------------------------------------------
-  | MINUS
-  |--------------------------------------------------------------------------
-  */
-
-  const handleMinus = async () => {
-  if (
-    loading ||
-    qty === 0 ||
-    !currentCartItemId
-  ) {
-    return;
-  }
-
-  try {
-    setLoading(true);
-
-    // Quantity = 1 → remove completely
-    if (qty === 1) {
       await toast.promise(
-        removeCartItem(
-          currentCartItemId
-        ),
+        updateCartItem(currentCartItemId, newQty),
         {
-          loading:
-            "Removing from cart...",
-
-          success:
-            "Dish removed from cart",
-
-          error:
-            "Failed to remove dish",
+          loading: "Increasing quantity...",
+          success: "Quantity increased",
+          error: "Failed to update quantity",
         }
       );
 
-      setQty(0);
-
-      setCurrentCartItemId(
-        undefined
-      );
-
-      onChange?.(
-        0,
-        undefined
-      );
-
-      return;
+      setQty(newQty);
+      onChange?.(newQty, currentCartItemId);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
     }
+  };
 
-    // Quantity > 1 → decrease
-    const newQty = qty - 1;
+  const handleMinus = async () => {
+    if (
+      loading ||
+      !currentCartItemId ||
+      qty === 0
+    )
+      return;
 
-    await toast.promise(
-      updateCartItem(
-        currentCartItemId,
-        newQty
-      ),
-      {
-        loading:
-          "Decreasing quantity...",
+    try {
+      setLoading(true);
 
-        success:
-          "Quantity decreased",
+      if (qty === 1) {
+        await toast.promise(
+          removeCartItem(currentCartItemId),
+          {
+            loading: "Removing...",
+            success: "Removed from cart",
+            error: "Failed to remove",
+          }
+        );
 
-        error:
-          "Failed to decrease quantity",
+        setQty(0);
+        setCurrentCartItemId(undefined);
+
+        onChange?.(0, undefined);
+
+        return;
       }
-    );
 
-    setQty(newQty);
+      const newQty = qty - 1;
 
-    // ID DOES NOT CHANGE
-    onChange?.(
-      newQty,
-      currentCartItemId
-    );
+      await toast.promise(
+        updateCartItem(currentCartItemId, newQty),
+        {
+          loading: "Updating...",
+          success: "Quantity updated",
+          error: "Failed to update",
+        }
+      );
 
-  } catch (error) {
-    console.error(
-      "Minus cart error:",
-      error
-    );
-  } finally {
-    setLoading(false);
-  }
-};
+      setQty(newQty);
 
-
-  /*
-  |--------------------------------------------------------------------------
-  | ZERO QUANTITY
-  |--------------------------------------------------------------------------
-  */
+      onChange?.(newQty, currentCartItemId);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   if (qty === 0) {
-
     return (
       <button
         disabled={loading}
         onClick={handleAdd}
-        className="mt-4 flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-black transition hover:bg-gray-200 disabled:opacity-60"
+        className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-black transition hover:bg-gray-200 disabled:opacity-60"
       >
-
         <ShoppingCart size={18} />
-
-        <span>
-          Add to Cart
-        </span>
-
+        <span>Add to Cart</span>
       </button>
     );
   }
 
-
-  /*
-  |--------------------------------------------------------------------------
-  | QUANTITY CONTROLS
-  |--------------------------------------------------------------------------
-  */
-
   return (
-    <div className="mt-4 flex h-11 w-full max-w-[130px] shrink-0 items-center justify-between rounded-lg backdrop-blur-sm">
-
+    <div className="mt-4 flex h-11 w-full max-w-[130px] items-center justify-between rounded-lg backdrop-blur-sm">
       <button
         disabled={loading}
         onClick={handleMinus}
-        className="flex h-full w-11 shrink-0 items-center justify-center border border-white/30 rounded-l-lg transition hover:bg-white hover:text-black cursor-pointer disabled:opacity-50"
+        className="flex h-full w-11 items-center justify-center rounded-l-lg border border-white/30 transition hover:bg-white hover:text-black disabled:opacity-50"
       >
-
         <Minus size={18} />
-
       </button>
 
-
-      <span className="flex-1 select-none text-center text-lg font-bold">
+      <span className="flex-1 text-center text-lg font-bold">
         {qty}
       </span>
-
 
       <button
         disabled={loading}
         onClick={handleAdd}
-        className="flex h-full w-11 shrink-0 items-center justify-center rounded-r-lg transition border border-white/30 hover:bg-white hover:text-black cursor-pointer  disabled:opacity-50"
+        className="flex h-full w-11 items-center justify-center rounded-r-lg border border-white/30 transition hover:bg-white hover:text-black disabled:opacity-50"
       >
-
         <Plus size={18} />
-
       </button>
-
     </div>
   );
 }
