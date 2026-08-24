@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { addToCart, getCart } from "@/api/cart";
-import { toast } from "sonner";
+import { getCart } from "@/api/cart";
 
 import type { Dishes } from "#/types/dishes";
 import type { CartItem } from "#/types/cart";
@@ -23,32 +22,6 @@ function DishesPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    const fetchCartItems = async () => {
-        try {
-            const res = await getCart(userId);
-            setCartItems(res.data);
-        } catch (err) {
-            console.error("Failed to fetch cart:", err);
-        }
-    };
-
-    const handleAddToCart = async (dishId: number) => {
-        await toast.promise(
-            addToCart({
-                user_id: userId,
-                dish_id: dishId,
-                quantity: 1,
-            }),
-            {
-                loading: "Adding dish to cart...",
-                success: (res) => res?.message || "Dish added to cart!",
-                error: "Failed to add dish to cart",
-            }
-        );
-
-        // Refresh cart so Add button becomes +/- controls
-        await fetchCartItems();
-    };
 
     useEffect(() => {
         const fetchData = async () => {
