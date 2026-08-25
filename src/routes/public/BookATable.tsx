@@ -1,55 +1,425 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 
-export const Route = createFileRoute('/public/BookATable')({
+import { searchAvailableTables } from "@/api/table";
+
+import type {
+  RestaurantTable,
+} from "@/types/table";
+
+export const Route = createFileRoute("/public/BookATable")({
   component: BookATable,
-})
+});
+
 
 function BookATable() {
+
+  // -----------------------------
+  // Search form
+  // -----------------------------
+
+  const [guests, setGuests] = useState(2);
+
+  const [reservationDate, setReservationDate] =
+    useState("");
+
+  const [reservationTime, setReservationTime] =
+    useState("");
+
+  const [tableType, setTableType] =
+    useState<"Silver" | "Gold" | "VIP">("Silver");
+
+  const [durationMinutes, setDurationMinutes] =
+    useState(120);
+
+
+  // -----------------------------
+  // Search results
+  // -----------------------------
+
+  const [tables, setTables] =
+    useState<RestaurantTable[]>([]);
+
+  const [loading, setLoading] =
+    useState(false);
+
+  const [hasSearched, setHasSearched] =
+    useState(false);
+
+
+  // -----------------------------
+  // Search available tables
+  // -----------------------------
+
+  const handleSearch = async () => {
+
+    if (!reservationDate) {
+      alert("Please select a date");
+      return;
+    }
+
+    if (!reservationTime) {
+      alert("Please select a time");
+      return;
+    }
+
+    try {
+
+      setLoading(true);
+
+      setHasSearched(true);
+
+      const response = await searchAvailableTables({
+
+        reservationDate,
+
+        reservationTime,
+
+        guests,
+
+        tableType,
+
+        durationMinutes,
+
+      });
+
+
+      setTables(response.data);
+
+    } catch (error) {
+
+      console.error(
+        "Failed to search tables:",
+        error
+      );
+
+      setTables([]);
+
+      alert(
+        "Failed to fetch available tables."
+      );
+
+    } finally {
+
+      setLoading(false);
+
+    }
+  };
+
+
   return (
-    <main className="bg-black text-white min-h-screen">
-      {/* 1. Reservation Header */}
-      <section className="py-20 px-8 text-center border-b border-white/10">
-        <h1 className="text-4xl font-serif mb-6">Reserve a Table</h1>
-        <div className="flex flex-wrap justify-center gap-4 max-w-2xl mx-auto">
-          <select className="bg-transparent border border-white/30 p-3 px-6 text-white w-full sm:w-auto">
-            <option>2 guests</option>
-            <option>3 guests</option>
-            <option>4+ guests</option>
-          </select>
-          <input type="date" className="bg-transparent border border-white/30 p-3 px-6 text-white w-full sm:w-auto" />
-          <input type="time" className="bg-transparent border border-white/30 p-3 px-6 text-white w-full sm:w-auto" />
-          <button className="bg-white text-black px-8 py-3 font-bold hover:bg-gray-200">Find a Table</button>
-        </div>
-      </section>
 
-      {/* 2. Full Width Image Divider */}
-      <div className="h-[40vh] w-full bg-[url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b')] bg-cover bg-center" />
+    <main className="min-h-screen bg-black text-white">
 
-      {/* 3. Contact Section (This is what scrolls to the bottom) */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-16 p-8 md:p-24">
-        <div>
-          <h2 className="text-3xl font-serif mb-6">We would love to hear from you</h2>
-          <p className="text-gray-400">Tel: (123) 456-7890</p>
-          <p className="text-gray-400">info@fooodie.com</p>
-          <p className="text-gray-400 mt-4">500 Terry Francois Street<br/>San Francisco, CA 94158</p>
-        </div>
 
-        <form className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
-            <input type="text" placeholder="First Name" className="bg-transparent border-b border-white/30 pb-2 focus:outline-none" />
-            <input type="text" placeholder="Last Name" className="bg-transparent border-b border-white/30 pb-2 focus:outline-none" />
+      {/* ========================================
+          SEARCH SECTION
+      ======================================== */}
+
+      <section className="border-b border-white/10 px-8 py-20">
+
+        <div className="mx-auto max-w-6xl">
+
+          <h1 className="mb-3 text-center text-5xl font-serif">
+            Find a Table
+          </h1>
+
+          <p className="mb-10 text-center text-gray-400">
+            Choose your date, time and preferences
+            to find an available table.
+          </p>
+
+
+          {/* Search Form */}
+
+          <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
+
+
+            {/* Guests */}
+
+            <select
+              value={guests}
+              onChange={(event) =>
+                setGuests(
+                  Number(event.target.value)
+                )
+              }
+              className="w-full rounded-lg border border-white/20 bg-zinc-900 p-3 text-white transition focus:outline-none focus:ring-2 focus:ring-white/50 sm:p-4"
+            >
+
+              <option value={2}>
+                2 Guests
+              </option>
+
+              <option value={4}>
+                4 Guests
+              </option>
+
+              <option value={6}>
+                6 Guests
+              </option>
+
+              <option value={8}>
+                8 Guests
+              </option>
+
+            </select>
+
+
+            {/* Date */}
+
+            <input
+              type="date"
+              value={reservationDate}
+              onChange={(event) =>
+                setReservationDate(
+                  event.target.value
+                )
+              }
+              className="w-full rounded-lg border border-white/20 bg-zinc-900 p-3 text-white transition focus:outline-none focus:ring-2 focus:ring-white/50 sm:p-4"
+            />
+
+
+            {/* Time */}
+
+            <input
+              type="time"
+              value={reservationTime}
+              onChange={(event) =>
+                setReservationTime(
+                  event.target.value
+                )
+              }
+              className="w-full rounded-lg border border-white/20 bg-zinc-900 p-3 text-white transition focus:outline-none focus:ring-2 focus:ring-white/50 sm:p-4"
+            />
+
+
+            {/* Table Type */}
+
+            <select
+              value={tableType}
+              onChange={(event) =>
+                setTableType(
+                  event.target.value as
+                    | "Silver"
+                    | "Gold"
+                    | "VIP"
+                )
+              }
+              className="w-full rounded-lg border border-white/20 bg-zinc-900 p-3 text-white transition focus:outline-none focus:ring-2 focus:ring-white/50 sm:p-4"
+            >
+
+              <option value="Silver">
+                Silver
+              </option>
+
+              <option value="Gold">
+                Gold
+              </option>
+
+              <option value="VIP">
+                VIP
+              </option>
+
+            </select>
+
+
+            {/* Duration */}
+
+            <select
+              value={durationMinutes}
+              onChange={(event) =>
+                setDurationMinutes(
+                  Number(event.target.value)
+                )
+              }
+              className="w-full rounded-lg border border-white/20 bg-zinc-900 p-3 text-white transition focus:outline-none focus:ring-2 focus:ring-white/50 sm:p-4"
+            >
+
+              <option value={60}>
+                1 Hour
+              </option>
+
+              <option value={90}>
+                1.5 Hours
+              </option>
+
+              <option value={120}>
+                2 Hours
+              </option>
+
+            </select>
+
+
+            {/* Search Button */}
+
+            <button
+              onClick={handleSearch}
+              disabled={loading}
+              className="w-full rounded-lg bg-white p-3 font-semibold text-black transition hover:bg-gray-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:p-4"
+            >
+
+              {loading
+                ? "Searching..."
+                : "Find Table"}
+
+            </button>
+
           </div>
-          <input type="email" placeholder="Email" className="w-full bg-transparent border-b border-white/30 pb-2 focus:outline-none" />
-          <input type="text" placeholder="Subject" className="w-full bg-transparent border-b border-white/30 pb-2 focus:outline-none" />
-          <textarea placeholder="Leave us a message..." className="w-full bg-transparent border-b border-white/30 pb-2 focus:outline-none h-24" />
-          <button className="border border-white px-12 py-3 hover:bg-white hover:text-black transition">Submit</button>
-        </form>
+
+        </div>
+
       </section>
 
-      {/* 4. Placeholder for Map */}
-      <div className="h-64 w-full bg-gray-900 flex items-center justify-center border-t border-white/10">
-        <p className="text-gray-500 italic">[ Map Integration Here ]</p>
-      </div>
+
+      {/* ========================================
+          AVAILABLE TABLES
+      ======================================== */}
+
+      <section className="mx-auto max-w-6xl px-8 py-16">
+
+
+        <div className="mb-8">
+
+          <h2 className="text-3xl font-serif">
+            Available Tables
+          </h2>
+
+          {hasSearched && !loading && (
+            <p className="mt-2 text-gray-400">
+              {tables.length > 0
+                ? `${tables.length} table${
+                    tables.length > 1
+                      ? "s"
+                      : ""
+                  } available`
+                : "No tables available for your selected time."}
+            </p>
+          )}
+
+        </div>
+
+
+        {/* Loading */}
+
+        {loading && (
+
+          <div className="rounded-xl border border-white/10 p-10 text-center">
+
+            <p className="text-gray-400">
+              Searching available tables...
+            </p>
+
+          </div>
+
+        )}
+
+
+        {/* Initial State */}
+
+        {!loading &&
+          !hasSearched && (
+
+            <div className="rounded-xl border border-white/10 p-10 text-center">
+
+              <p className="text-gray-400">
+                Select your preferences and
+                search for available tables.
+              </p>
+
+            </div>
+
+          )}
+
+
+        {/* No Results */}
+
+        {!loading &&
+          hasSearched &&
+          tables.length === 0 && (
+
+            <div className="rounded-xl border border-white/10 p-10 text-center">
+
+              <h3 className="text-xl font-semibold">
+                No tables available
+              </h3>
+
+              <p className="mt-2 text-gray-400">
+                Try another time, date or table type.
+              </p>
+
+            </div>
+
+          )}
+
+
+        {/* Tables */}
+
+        {!loading &&
+          tables.length > 0 && (
+
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+              {tables.map((table) => (
+
+                <div
+                  key={table.id}
+                  className="rounded-2xl border border-white/10 bg-zinc-900 p-6 transition hover:border-yellow-500"
+                >
+
+                  <div className="flex items-start justify-between">
+
+                    <h3 className="text-2xl font-semibold">
+                      Table #{table.table_number}
+                    </h3>
+
+                    <span className="rounded-full bg-green-500/10 px-3 py-1 text-sm text-green-400">
+                      Available
+                    </span>
+
+                  </div>
+
+
+                  <div className="mt-5 space-y-2">
+
+                    <p className="text-gray-400">
+                      Seats:{" "}
+                      <span className="text-white">
+                        {table.seats}
+                      </span>
+                    </p>
+
+                    <p className="text-gray-400">
+                      Type:{" "}
+                      <span className="text-white">
+                        {table.type}
+                      </span>
+                    </p>
+
+                  </div>
+
+
+                  {/* IMPORTANT:
+                      This button should eventually
+                      start the actual reservation flow.
+                  */}
+
+                  <button
+                    className="mt-6 w-full rounded-lg bg-yellow-500 py-3 font-semibold text-black transition hover:bg-yellow-400"
+                  >
+                    Select Table
+                  </button>
+
+                </div>
+
+              ))}
+
+            </div>
+
+          )}
+
+      </section>
+
     </main>
-  )
+  );
 }
