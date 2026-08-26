@@ -201,9 +201,9 @@ function BookATable() {
               onChange={(event) =>
                 setTableType(
                   event.target.value as
-                    | "Silver"
-                    | "Gold"
-                    | "VIP"
+                  | "Silver"
+                  | "Gold"
+                  | "VIP"
                 )
               }
               className="w-full rounded-lg border border-white/20 bg-zinc-900 p-3 text-white transition focus:outline-none focus:ring-2 focus:ring-white/50 sm:p-4"
@@ -288,11 +288,10 @@ function BookATable() {
           {hasSearched && !loading && (
             <p className="mt-2 text-gray-400">
               {tables.length > 0
-                ? `${tables.length} table${
-                    tables.length > 1
-                      ? "s"
-                      : ""
-                  } available`
+                ? `${tables.length} table${tables.length > 1
+                  ? "s"
+                  : ""
+                } available`
                 : "No tables available for your selected time."}
             </p>
           )}
@@ -358,62 +357,51 @@ function BookATable() {
         {!loading &&
           tables.length > 0 && (
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {tables.map((table) => (
-
                 <div
                   key={table.id}
-                  className="rounded-2xl border border-white/10 bg-zinc-900 p-6 transition hover:border-yellow-500"
+                  className="relative aspect-[4/3] cursor-pointer overflow-hidden rounded-lg group"
                 >
+                  {/* Background Image */}
+                  <div
+                    className="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105"
+                    style={{
+                      backgroundImage: `url(${table.image})`,
+                    }}
+                  />
 
-                  <div className="flex items-start justify-between">
+                  {/* Dark Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
 
-                    <h3 className="text-2xl font-semibold">
+                  {/* Availability Badge */}
+                  <div className="absolute right-5 top-5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-black">
+                    Available
+                  </div>
+
+                  {/* Content */}
+                  <div className="relative flex h-full flex-col justify-end p-6">
+                    <span className="mb-2 text-sm uppercase tracking-[0.25em] text-gray-300">
+                      {table.type}
+                    </span>
+
+                    <h3 className="text-3xl font-serif">
                       Table #{table.table_number}
                     </h3>
 
-                    <span className="rounded-full bg-green-500/10 px-3 py-1 text-sm text-green-400">
-                      Available
-                    </span>
-
-                  </div>
-
-
-                  <div className="mt-5 space-y-2">
-
-                    <p className="text-gray-400">
-                      Seats:{" "}
-                      <span className="text-white">
-                        {table.seats}
+                    <p className="mt-2 text-gray-300">
+                      Perfect for{" "}
+                      <span className="font-semibold text-white">
+                        {table.seats} {table.seats > 1 ? "Guests" : "Guest"}
                       </span>
                     </p>
 
-                    <p className="text-gray-400">
-                      Type:{" "}
-                      <span className="text-white">
-                        {table.type}
-                      </span>
-                    </p>
-
+                    <button className="mt-6 w-full rounded-lg bg-white py-3 font-semibold text-black transition hover:bg-gray-200">
+                      Reserve Table
+                    </button>
                   </div>
-
-
-                  {/* IMPORTANT:
-                      This button should eventually
-                      start the actual reservation flow.
-                  */}
-
-                  <button
-                    className="mt-6 w-full rounded-lg bg-yellow-500 py-3 font-semibold text-black transition hover:bg-yellow-400"
-                  >
-                    Select Table
-                  </button>
-
                 </div>
-
               ))}
-
             </div>
 
           )}
