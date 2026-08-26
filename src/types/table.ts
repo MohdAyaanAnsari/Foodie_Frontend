@@ -11,6 +11,7 @@ export interface RestaurantTable {
   table_number: number;
   seats: number;
   type: "Silver" | "Gold" | "VIP";
+  image: string;
 }
 
 export interface SearchTableResponse {
