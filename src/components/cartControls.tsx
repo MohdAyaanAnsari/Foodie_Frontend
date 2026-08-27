@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Minus, Plus, ShoppingCart } from "lucide-react";
 import { toast } from "sonner";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   addToCart,
   removeCartItem,
@@ -152,40 +153,70 @@ export default function CartControls({
     }
   };
 
-  if (qty === 0) {
-    return (
-      <button
-        disabled={loading}
-        onClick={handleAdd}
-        className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-black transition hover:bg-gray-200 disabled:opacity-60"
-      >
-        <ShoppingCart size={18} />
-        <span>Add to Cart</span>
-      </button>
-    );
-  }
-
   return (
-    <div className="mt-4 flex h-11 w-full max-w-[130px] items-center justify-between rounded-lg backdrop-blur-sm">
-      <button
-        disabled={loading}
-        onClick={handleMinus}
-        className="flex h-full w-11 items-center justify-center rounded-l-lg border border-white/30 transition hover:bg-white hover:text-black disabled:opacity-50"
-      >
-        <Minus size={18} />
-      </button>
+    <div className="mt-4 h-11 w-full">
+      <AnimatePresence mode="wait" initial={false}>
+        {qty === 0 ? (
+          <motion.button
+            key="add-button"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.2 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
+            disabled={loading}
+            onClick={handleAdd}
+            className="flex h-full w-full items-center justify-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-black transition hover:bg-gray-200 disabled:opacity-60 cursor-pointer"
+          >
+            <ShoppingCart size={18} />
+            <span>Add to Cart</span>
+          </motion.button>
+        ) : (
+          <motion.div
+            key="quantity-controls"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.2 }}
+            className="flex h-full w-full max-w-[130px] items-center justify-between rounded-lg backdrop-blur-sm"
+          >
+            <motion.button
+              whileTap={{ scale: 0.85 }}
+              disabled={loading}
+              onClick={handleMinus}
+              className="flex h-full w-11 items-center justify-center rounded-l-lg border border-white/30 transition hover:bg-white hover:text-black disabled:opacity-50 cursor-pointer"
+            >
+              <Minus size={18} />
+            </motion.button>
 
-      <span className="flex-1 text-center text-lg font-bold">
-        {qty}
-      </span>
+            {/* Animated counter number */}
+            <div className="flex-1 text-center overflow-hidden h-full flex items-center justify-center">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={qty}
+                  initial={{ y: 12, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -12, opacity: 0 }}
+                  transition={{ duration: 0.15 }}
+                  className="text-lg font-bold block"
+                >
+                  {qty}
+                </motion.span>
+              </AnimatePresence>
+            </div>
 
-      <button
-        disabled={loading}
-        onClick={handleAdd}
-        className="flex h-full w-11 items-center justify-center rounded-r-lg border border-white/30 transition hover:bg-white hover:text-black disabled:opacity-50"
-      >
-        <Plus size={18} />
-      </button>
+            <motion.button
+              whileTap={{ scale: 0.85 }}
+              disabled={loading}
+              onClick={handleAdd}
+              className="flex h-full w-11 items-center justify-center rounded-r-lg border border-white/30 transition hover:bg-white hover:text-black disabled:opacity-50 cursor-pointer"
+            >
+              <Plus size={18} />
+            </motion.button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
