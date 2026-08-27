@@ -21,6 +21,7 @@
     "@tanstack/react-start": "latest",
     "@tanstack/router-plugin": "^1.168.33",
     "axios": "^1.19.0",
+    "framer-motion": "^13.1.1",
     "lucide-react": "^0.545.0",
     "pathe": "^2.0.3",
     "react": "^19.2.8",
