@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { getCategories } from "../../api/category";
 import type { Category } from "../../types/category";
 
@@ -23,6 +24,39 @@ export const categoryApiMap = {
   Japanese: getJapaneseDishes,
   Korean: getKoreanDishes,
   Mexican: getMexicanDishes,
+};
+
+// TypeScript-safe Animation Variants
+const headerVariants: Variants = {
+  hidden: { opacity: 0, y: -20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut" },
+  },
+};
+
+const gridContainerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+  exit: {
+    opacity: 0,
+    transition: { duration: 0.2 },
+  },
+};
+
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, ease: "easeOut" },
+  },
 };
 
 function MenuCategories() {
@@ -70,76 +104,109 @@ function MenuCategories() {
     }, 50);
   };
 
-  if (loading) return <div>Loading...</div>;
+  if (loading) return <div className="min-h-screen bg-black text-white p-8">Loading...</div>;
 
-  if (error) return <div>{error}</div>;
+  if (error) return <div className="min-h-screen bg-black text-white p-8">{error}</div>;
 
   return (
     <main className="min-h-screen bg-black text-white p-8 md:p-16">
-      <h1 className="text-5xl font-serif mb-4 text-center">
-        Menu Categories
-      </h1>
+      {/* Animated Header Section */}
+      <motion.div
+        variants={headerVariants}
+        initial="hidden"
+        animate="visible"
+        className="text-center"
+      >
+        <h1 className="text-5xl font-serif mb-4">
+          Menu Categories
+        </h1>
 
-      <p className="text-gray-400 text-center mb-12">
-        Select a category to explore our dishes.
-      </p>
+        <p className="text-gray-400 mb-12">
+          Select a category to explore our dishes.
+        </p>
+      </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {paginatedCategories.map((category) => (
-          <div
-            key={category.id}
-            className="relative aspect-4/3 overflow-hidden rounded-lg cursor-pointer group"
-            onClick={() =>
-              navigate({
-                to: "/public/dishes/$menu",
-                params: {
-                  menu: category.name, // MUST match $menu
-                },
-              })
-            }
-          >
-            <div
-              className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition"
-              style={{
-                backgroundImage: `url(${category.image})`,
-              }}
-            />
+      {/* Animated Card Grid with AnimatePresence for Page Switches */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={currentPage}
+          variants={gridContainerVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {paginatedCategories.map((category) => (
+            <motion.div
+              key={category.id}
+              variants={cardVariants}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative aspect-4/3 overflow-hidden rounded-lg cursor-pointer group"
+              onClick={() =>
+                navigate({
+                  to: "/public/dishes/$menu",
+                  params: {
+                    menu: category.name, // MUST match $menu
+                  },
+                })
+              }
+            >
+              <div
+                className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
+                style={{
+                  backgroundImage: `url(${category.image})`,
+                }}
+              />
 
-            <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
 
-            <div className="relative h-full flex flex-col justify-end p-6">
-              <span>{category.itemCount}</span>
+              <div className="relative h-full flex flex-col justify-end p-6">
+                <span>{category.itemCount}</span>
 
-              <h3 className="text-2xl font-bold">
-                {category.name}
-              </h3>
+                <h3 className="text-2xl font-bold">
+                  {category.name}
+                </h3>
 
-              <p>{category.description}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+                <p>{category.description}</p>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </AnimatePresence>
 
+      {/* Pagination Controls */}
       {totalPages > 1 && (
-        <div className="mt-10 flex justify-center gap-5">
-          <button
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3 }}
+          className="mt-10 flex justify-center items-center gap-5"
+        >
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             disabled={currentPage === 1}
             onClick={() => handlePageChange(currentPage - 1)}
           >
             Previous
-          </button>
+          </motion.button>
 
           <span>
             {currentPage} / {totalPages}
           </span>
 
-          <button
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             disabled={currentPage === totalPages}
             onClick={() => handlePageChange(currentPage + 1)}
           >
             Next
-          </button>
-        </div>
+          </motion.button>
+        </motion.div>
       )}
     </main>
   );
