@@ -179,7 +179,7 @@ export default function CartControls({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="flex h-full w-full max-w-[130px] items-center justify-between rounded-lg backdrop-blur-sm"
+            className="flex h-full w-full max-w-32.5 items-center justify-between rounded-lg backdrop-blur-sm"
           >
             <motion.button
               whileTap={{ scale: 0.85 }}
