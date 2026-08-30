@@ -1,7 +1,32 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
+import { motion, type Variants } from 'framer-motion'
 
 export const Route = createFileRoute('/auth/login')({ component: Login })
+
+// TypeScript-safe Animation Variants
+const containerVariants: Variants = {
+  hidden: { opacity: 0, scale: 0.96, y: 15 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: [0.16, 1, 0.3, 1], // Custom snappy curve
+      staggerChildren: 0.08,
+    },
+  },
+}
+
+const childVariants: Variants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.3, ease: 'easeOut' },
+  },
+}
 
 function Login() {
   const navigate = useNavigate()
@@ -23,16 +48,32 @@ function Login() {
 
   return (
     <div className="flex min-h-screen lg:min-h-[70vh] flex-col items-center justify-center md:p-4">
-      <div className="bg-black w-full max-w-md p-8 md:p-12 text-white flex flex-col items-center text-center gap-6 border border-white/10">
-        <h1 className="text-4xl font-serif">Welcome Back</h1>
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="bg-black w-full max-w-md p-8 md:p-12 text-white flex flex-col items-center text-center gap-6 border border-white/10"
+      >
+        <motion.h1 variants={childVariants} className="text-4xl font-serif">
+          Welcome Back
+        </motion.h1>
 
-        <p className="text-base leading-relaxed text-gray-300">
+        <motion.p
+          variants={childVariants}
+          className="text-base leading-relaxed text-gray-300"
+        >
           Enter your email to receive a secure one-time verification code.
-        </p>
+        </motion.p>
 
-        <form onSubmit={handleSendOtp} className="w-full flex flex-col gap-5 text-left mt-2">
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="email" className="text-xs uppercase tracking-widest text-gray-400 font-medium">
+        <form
+          onSubmit={handleSendOtp}
+          className="w-full flex flex-col gap-5 text-left mt-2"
+        >
+          <motion.div variants={childVariants} className="flex flex-col gap-1.5">
+            <label
+              htmlFor="email"
+              className="text-xs uppercase tracking-widest text-gray-400 font-medium"
+            >
               Email Address
             </label>
             <input
@@ -45,17 +86,20 @@ function Login() {
               placeholder="you@example.com"
               className="bg-transparent border border-white px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-white transition-all text-sm"
             />
-          </div>
+          </motion.div>
 
-          <button
+          <motion.button
+            variants={childVariants}
+            whileHover={{ scale: 1.01 }}
+            whileTap={{ scale: 0.98 }}
             type="submit"
             className="mt-2 border cursor-pointer border-white px-8 py-3 text-center hover:bg-white hover:text-black transition-colors w-full uppercase tracking-wider text-sm font-medium"
           >
             Send OTP
-          </button>
+          </motion.button>
         </form>
 
-        <p className="text-xs text-gray-400 mt-2">
+        <motion.p variants={childVariants} className="text-xs text-gray-400 mt-2">
           Don't have an account?{' '}
           <button
             onClick={() => navigate({ to: '/auth/Register' })}
@@ -63,9 +107,8 @@ function Login() {
           >
             Create Account
           </button>
-        </p>
-      </div>
+        </motion.p>
+      </motion.div>
     </div>
   )
 }
-
