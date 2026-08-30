@@ -1,7 +1,32 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
+import { motion, type Variants } from 'framer-motion'
 
 export const Route = createFileRoute('/auth/Register')({ component: Register })
+
+// TypeScript-safe Animation Variants
+const containerVariants: Variants = {
+  hidden: { opacity: 0, scale: 0.96, y: 15 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: [0.16, 1, 0.3, 1], // Custom snappy curve matching Login
+      staggerChildren: 0.08,
+    },
+  },
+}
+
+const childVariants: Variants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.3, ease: 'easeOut' },
+  },
+}
 
 function Register() {
   const navigate = useNavigate()
@@ -32,18 +57,28 @@ function Register() {
 
   return (
     <div className="flex min-h-screen lg:min-h-[70vh] flex-col items-center justify-center md:p-4">
-      <div className="bg-black w-full max-w-2xl p-8 md:p-12 text-white flex flex-col items-center text-center gap-6 border border-white/10">
-        <h1 className="text-4xl font-serif">Join the Family</h1>
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="bg-black w-full max-w-2xl p-8 md:p-12 text-white flex flex-col items-center text-center gap-6 border border-white/10"
+      >
+        <motion.h1 variants={childVariants} className="text-4xl font-serif">
+          Join the Family
+        </motion.h1>
 
-        <p className="text-base leading-relaxed text-gray-300 max-w-lg">
+        <motion.p
+          variants={childVariants}
+          className="text-base leading-relaxed text-gray-300 max-w-lg"
+        >
           Enter your details below. We will send a 6-digit verification code to your email.
-        </p>
+        </motion.p>
 
         {/* Registration Form */}
         <form onSubmit={handleSendOtp} className="w-full flex flex-col gap-6 text-left mt-2">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Full Name */}
-            <div className="flex flex-col gap-1.5">
+            <motion.div variants={childVariants} className="flex flex-col gap-1.5">
               <label htmlFor="fullName" className="text-xs uppercase tracking-widest text-gray-400 font-medium">
                 Full Name
               </label>
@@ -57,10 +92,10 @@ function Register() {
                 placeholder="John Doe"
                 className="bg-transparent border border-white px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-white transition-all text-sm"
               />
-            </div>
+            </motion.div>
 
             {/* Phone Number */}
-            <div className="flex flex-col gap-1.5">
+            <motion.div variants={childVariants} className="flex flex-col gap-1.5">
               <label htmlFor="phone" className="text-xs uppercase tracking-widest text-gray-400 font-medium">
                 Phone Number
               </label>
@@ -74,10 +109,10 @@ function Register() {
                 placeholder="+1 (555) 000-0000"
                 className="bg-transparent border border-white px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-white transition-all text-sm"
               />
-            </div>
+            </motion.div>
 
             {/* Email Address */}
-            <div className="flex flex-col gap-1.5">
+            <motion.div variants={childVariants} className="flex flex-col gap-1.5">
               <label htmlFor="email" className="text-xs uppercase tracking-widest text-gray-400 font-medium">
                 Email Address
               </label>
@@ -91,10 +126,10 @@ function Register() {
                 placeholder="you@example.com"
                 className="bg-transparent border border-white px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-white transition-all text-sm"
               />
-            </div>
+            </motion.div>
 
             {/* Date of Birth */}
-            <div className="flex flex-col gap-1.5">
+            <motion.div variants={childVariants} className="flex flex-col gap-1.5">
               <label htmlFor="dob" className="text-xs uppercase tracking-widest text-gray-400 font-medium">
                 Date of Birth
               </label>
@@ -107,18 +142,21 @@ function Register() {
                 onChange={handleChange}
                 className="bg-transparent border border-white px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-white transition-all text-sm scheme-dark"
               />
-            </div>
+            </motion.div>
           </div>
 
-          <button
+          <motion.button
+            variants={childVariants}
+            whileHover={{ scale: 1.01 }}
+            whileTap={{ scale: 0.98 }}
             type="submit"
             className="mt-4 border cursor-pointer border-white px-8 py-3 text-center hover:bg-white hover:text-black transition-colors w-full uppercase tracking-wider text-sm font-medium"
           >
             Get OTP
-          </button>
+          </motion.button>
         </form>
 
-        <p className="text-xs text-gray-400 mt-2">
+        <motion.p variants={childVariants} className="text-xs text-gray-400 mt-2">
           Already have an account?{' '}
           <button
             onClick={() => navigate({ to: '/auth/login' })}
@@ -126,9 +164,8 @@ function Register() {
           >
             Sign In
           </button>
-        </p>
-      </div>
+        </motion.p>
+      </motion.div>
     </div>
   )
 }
-
