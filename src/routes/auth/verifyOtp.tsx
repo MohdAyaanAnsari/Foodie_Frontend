@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
+import { motion, type Variants } from 'framer-motion'
 
 // Define expected search parameters for type safety
 type VerifyOtpSearch = {
@@ -15,6 +16,30 @@ export const Route = createFileRoute('/auth/verifyOtp')({
   },
 })
 
+// TypeScript-safe Animation Variants
+const containerVariants: Variants = {
+  hidden: { opacity: 0, scale: 0.96, y: 15 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: [0.16, 1, 0.3, 1],
+      staggerChildren: 0.08,
+    },
+  },
+}
+
+const childVariants: Variants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.3, ease: 'easeOut' },
+  },
+}
+
 // Helper function to mask email (e.g., "ayaan@example.com" -> "a***n@example.com")
 function maskEmail(email: string) {
   if (!email || !email.includes('@')) return email
@@ -27,7 +52,7 @@ function maskEmail(email: string) {
 function VerifyOtp() {
   const navigate = useNavigate()
   const { email } = Route.useSearch()
-  
+
   // 6 separate character inputs
   const [otpDigits, setOtpDigits] = useState<string[]>(Array(6).fill(''))
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
@@ -82,20 +107,32 @@ function VerifyOtp() {
     navigate({ to: '/public/Menu' })
   }
 
+  const isComplete = otpDigits.join('').length === 6
+
   return (
     <div className="flex min-h-screen lg:min-h-[70vh] flex-col items-center justify-center p-4">
-      <div className="bg-black w-full max-w-md p-8 md:p-12 text-white flex flex-col items-center text-center gap-6 border border-white/10">
-        <h1 className="text-4xl font-serif">Enter OTP</h1>
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="bg-black w-full max-w-md p-8 md:p-12 text-white flex flex-col items-center text-center gap-6 border border-white/10"
+      >
+        <motion.h1 variants={childVariants} className="text-4xl font-serif">
+          Enter OTP
+        </motion.h1>
 
-        <p className="text-base leading-relaxed text-gray-300">
+        <motion.p
+          variants={childVariants}
+          className="text-base leading-relaxed text-gray-300"
+        >
           We sent a 6-digit verification code to{' '}
           <span className="font-mono text-white font-semibold underline decoration-white/40">
             {maskEmail(email || '')}
           </span>
-        </p>
+        </motion.p>
 
         <form onSubmit={handleVerify} className="w-full flex flex-col gap-6 text-left mt-2">
-          <div className="flex flex-col gap-2">
+          <motion.div variants={childVariants} className="flex flex-col gap-2">
             <label className="text-xs uppercase tracking-widest text-gray-400 font-medium text-center">
               Verification Code
             </label>
@@ -103,9 +140,12 @@ function VerifyOtp() {
             {/* Modern 6-Segment Digit Inputs */}
             <div className="flex items-center justify-between gap-2 my-2" onPaste={handlePaste}>
               {otpDigits.map((digit, idx) => (
-                <input
+                <motion.input
                   key={idx}
-                  ref={(el) => { inputRefs.current[idx] = el }}
+                  ref={(el) => {
+                    inputRefs.current[idx] = el
+                  }}
+                  whileFocus={{ scale: 1.05 }}
                   type="text"
                   inputMode="numeric"
                   maxLength={1}
@@ -116,28 +156,29 @@ function VerifyOtp() {
                 />
               ))}
             </div>
-          </div>
+          </motion.div>
 
-          <div className="flex flex-col gap-3">
-            <button
+          <motion.div variants={childVariants} className="flex flex-col gap-3">
+            <motion.button
+              whileHover={isComplete ? { scale: 1.01 } : {}}
+              whileTap={isComplete ? { scale: 0.98 } : {}}
               type="submit"
-              disabled={otpDigits.join('').length < 6}
+              disabled={!isComplete}
               className="border cursor-pointer border-white px-8 py-3 text-center hover:bg-white hover:text-black disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed transition-colors w-full uppercase tracking-wider text-sm font-medium"
             >
               Verify & Sign In
-            </button>
+            </motion.button>
 
             <button
               type="button"
               onClick={() => window.history.back()}
-              className="texwt-xs text-gray-400 underline hover:text-white transition-colors text-center cursor-pointer"
+              className="text-xs text-gray-400 underline hover:text-white transition-colors text-center cursor-pointer"
             >
               Change Email
             </button>
-          </div>
+          </motion.div>
         </form>
-      </div>
+      </motion.div>
     </div>
   )
 }
-
