@@ -52,6 +52,10 @@ function DishesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  useEffect(()=>{
+    document.title = "Menu | Foodie | Taste the Tradition"
+  },[]);
+
   useEffect(() => {
     const fetchData = async () => {
       try {

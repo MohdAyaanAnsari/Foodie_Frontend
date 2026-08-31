@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 
 import { searchAvailableTables } from "@/api/table";
@@ -65,6 +65,10 @@ const cardVariants: Variants = {
 };
 
 function BookATable() {
+
+  useEffect(() => {
+    document.title = "Reservation | Foodie | Taste the Tradition"
+  }, []);
   // -----------------------------
   // Search form
   // -----------------------------

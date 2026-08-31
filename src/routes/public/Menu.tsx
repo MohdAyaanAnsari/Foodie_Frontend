@@ -75,6 +75,10 @@ function MenuCategories() {
     currentPage * itemsPerPage
   );
 
+  useEffect(()=>{
+    document.title = "Categories | Foodie | Taste the Tradition"
+  },[]);
+
   useEffect(() => {
     const fetchCategories = async () => {
       try {

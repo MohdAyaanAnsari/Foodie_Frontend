@@ -52,6 +52,10 @@ function Cart() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    document.title = "Cart | Foodie | Taste the Tradition"
+  }, []);
+
+  useEffect(() => {
     const fetchCart = async () => {
       try {
         setLoading(true);
@@ -171,15 +175,15 @@ function Cart() {
                                 setCartItems((prev) =>
                                   prev.map((cartItem) =>
                                     cartItem.cart_item_id ===
-                                    item.cart_item_id
+                                      item.cart_item_id
                                       ? {
-                                          ...cartItem,
-                                          quantity: newQty,
-                                          total_price:
-                                            Number(
-                                              cartItem.unit_price
-                                            ) * newQty,
-                                        }
+                                        ...cartItem,
+                                        quantity: newQty,
+                                        total_price:
+                                          Number(
+                                            cartItem.unit_price
+                                          ) * newQty,
+                                      }
                                       : cartItem
                                   )
                                 );

@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { motion, type Variants } from 'framer-motion'
+import { useEffect } from 'react'
 
 export const Route = createFileRoute('/public/About')({
   component: About,
@@ -31,6 +32,11 @@ const imageScaleVariants: Variants = {
 }
 
 function About() {
+
+  useEffect(() => {
+    document.title = "About | Foodie | Taste the Tradition"
+  }, []);
+
   return (
     <main className="w-full">
       {/* Text Section 1 */}
@@ -80,7 +86,7 @@ function About() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '-50px' }}
-        className="flex w-full h-[300px] md:h-[400px]"
+        className="flex w-full h-75 md:h-100"
       >
         {/* Left Image */}
         <div className="w-1/2 h-full overflow-hidden">

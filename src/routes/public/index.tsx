@@ -1,7 +1,10 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { motion, type Variants } from 'framer-motion'
+import { useEffect } from 'react'
 
 export const Route = createFileRoute('/public/')({ component: App })
+
+
 
 // Explicitly type with `Variants`
 const containerVariants: Variants = {
@@ -28,6 +31,11 @@ const itemVariants: Variants = {
 
 function App() {
   const navigate = useNavigate();
+
+  useEffect(()=>{
+    document.title = "Home | Foodie | Taste the Tradition"
+  },[]);
+
 
   return (
     <div className="flex h-screen lg:h-[70vh] flex-col items-start justify-start gap-4">
