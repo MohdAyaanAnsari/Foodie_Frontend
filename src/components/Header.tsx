@@ -8,7 +8,7 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const toggleSidebar = () => setIsOpen(!isOpen)
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const navLinks = [
     { to: "/public/About", label: "About" },
@@ -72,9 +72,10 @@ const menuItemVariants: Variants = {
           <motion.h2 
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="m-0 text-base font-semibold tracking-tight"
+            className="m-0 text-base font-semibold tracking-tight cursor-pointer"
+            onClick={()=> navigate({to: '/'})}
           >
-            <Link to="/public" className="text-2xl font-bold px-2">Foodie</Link>
+            <img src="/foodie.png" alt="" width={80}/>
           </motion.h2>
 
           {/* Desktop Menu */}
