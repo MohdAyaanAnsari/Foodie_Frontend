@@ -1,10 +1,11 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { motion, type Variants } from 'framer-motion'
+import { verifyOtp } from '#/api/auth'
 
 // Define expected search parameters for type safety
 type VerifyOtpSearch = {
-  email?: string
+  email: string
 }
 
 export const Route = createFileRoute('/auth/verifyOtp')({
@@ -98,14 +99,36 @@ function VerifyOtp() {
     inputRefs.current[targetIndex]?.focus()
   }
 
-  const handleVerify = (e: React.FormEvent) => {
-    e.preventDefault()
-    const fullOtp = otpDigits.join('')
-    if (fullOtp.length < 6) return
+  const handleVerify = async (e: React.FormEvent) => {
+  e.preventDefault();
 
-    console.log(`Verifying OTP ${fullOtp} for ${email}`)
-    navigate({ to: '/public/Menu' })
+  const fullOtp = otpDigits.join("");
+
+  if (fullOtp.length !== 6) return;
+
+  try {
+    const response = await verifyOtp({
+      email,
+      otp: fullOtp,
+    });
+
+    if (!response.success) {
+      alert(response.message);
+      return;
+    }
+
+    navigate({
+      to: "/public/Menu",
+    });
+  } catch (error: any) {
+    console.error(error);
+
+    alert(
+      error?.response?.data?.message ||
+      "OTP verification failed"
+    );
   }
+};
 
   const isComplete = otpDigits.join('').length === 6
 
