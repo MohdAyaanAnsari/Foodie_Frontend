@@ -1,0 +1,36 @@
+export interface RegisterRequest {
+  name: string
+  mobile: string
+  email: string
+  dob: string
+}
+
+export interface RegisterData {
+  id: number
+  name: string
+  mobile: string
+  email: string
+  dob: string
+  otp: number
+}
+
+export interface RegisterResponse {
+  success: boolean
+  data: RegisterData
+}
+
+
+
+export interface VerifyOtpRequest {
+  email: string;
+  otp: string;
+}
+
+export interface VerifyOtpResponse {
+  success: boolean;
+  message: string;
+  data?: {
+    id: number;
+    email: string;
+  };
+}
