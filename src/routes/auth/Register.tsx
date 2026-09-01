@@ -1,8 +1,12 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { motion, type Variants } from 'framer-motion'
+import { registerUser } from '@/api/auth'
+import axios from 'axios'
 
 export const Route = createFileRoute('/auth/Register')({ component: Register })
+
+
 
 // TypeScript-safe Animation Variants
 const containerVariants: Variants = {
@@ -37,22 +41,63 @@ function Register() {
     dob: '',
   })
 
+  const [popup, setPopup] = useState<{
+    open: boolean
+    type: 'success' | 'error'
+    message: string
+  }>({
+    open: false,
+    type: 'success',
+    message: '',
+  })
+  const [loading, setLoading] = useState(false);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
-  const handleSendOtp = (e: React.FormEvent) => {
+  const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!formData.email) return
 
-    // Trigger sending OTP logic here
-    console.log('Sending OTP for registration:', formData)
+    setLoading(true)
 
-    // Redirect to the dedicated /auth/verifyOtp page with email search param
-    navigate({
-      to: '/auth/verifyOtp',
-      search: { email: formData.email },
-    })
+    try {
+      await registerUser({
+        name: formData.fullName,
+        mobile: formData.phone,
+        email: formData.email,
+        dob: formData.dob,
+      })
+
+      setPopup({
+        open: true,
+        type: 'success',
+        message: 'OTP sent successfully.',
+      })
+
+      setTimeout(() => {
+        navigate({
+          to: '/auth/verifyOtp',
+          search: {
+            email: formData.email,
+          },
+        })
+      }, 1500)
+    } catch (error) {
+      let message = 'Something went wrong.'
+
+      if (axios.isAxiosError(error)) {
+        message = error.response?.data?.message || message
+      }
+
+      setPopup({
+        open: true,
+        type: 'error',
+        message,
+      })
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -147,12 +192,13 @@ function Register() {
 
           <motion.button
             variants={childVariants}
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.98 }}
+            whileHover={{ scale: loading ? 1 : 1.01 }}
+            whileTap={{ scale: loading ? 1 : 0.98 }}
             type="submit"
-            className="mt-4 border cursor-pointer border-white px-8 py-3 text-center hover:bg-white hover:text-black transition-colors w-full uppercase tracking-wider text-sm font-medium"
+            disabled={loading}
+            className="mt-4 w-full cursor-pointer border border-white px-8 py-3 text-center uppercase tracking-wider text-sm font-medium transition-colors hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Get OTP
+            {loading ? 'Sending OTP...' : 'Get OTP'}
           </motion.button>
         </form>
 
@@ -166,6 +212,63 @@ function Register() {
           </button>
         </motion.p>
       </motion.div>
+
+      {popup.open && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            transition={{ duration: 0.25 }}
+            className="w-full max-w-md rounded-xl border border-white/10 bg-neutral-900 p-6 shadow-2xl"
+          >
+            <div
+              className={`mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border text-2xl ${popup.type === 'success'
+                  ? 'border-green-500 text-green-400'
+                  : 'border-red-500 text-red-400'
+                }`}
+            >
+              {popup.type === 'success' ? '✓' : '✕'}
+            </div>
+
+            <h2 className="text-center text-2xl font-serif text-white">
+              {popup.type === 'success'
+                ? 'Registration Successful'
+                : 'Registration Failed'}
+            </h2>
+
+            <p className="mt-3 text-center text-sm leading-6 text-gray-400">
+              {popup.message}
+            </p>
+
+            <button
+              onClick={() => {
+                if (popup.type === 'success') {
+                  navigate({
+                    to: '/auth/verifyOtp',
+                    search: {
+                      email: formData.email,
+                    },
+                  })
+                } else {
+                  setPopup({
+                    open: false,
+                    type: 'error',
+                    message: '',
+                  })
+                }
+              }}
+              className="mt-6 w-full rounded border border-white px-4 py-3 text-sm uppercase tracking-wider transition hover:bg-white hover:text-black"
+            >
+              {popup.type === 'success' ? 'Continue' : 'Close'}
+            </button>
+          </motion.div>
+        </div>
+      )}
     </div>
+
+
   )
 }
+
+
