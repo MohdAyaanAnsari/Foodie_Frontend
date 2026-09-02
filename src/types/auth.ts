@@ -21,6 +21,26 @@ export interface RegisterResponse {
 
 
 
+export interface LoginRequest {
+  email: string
+}
+
+export interface LoginData {
+  id: number
+  name: string
+  mobile: string
+  email: string
+  dob: string
+}
+
+export interface LoginResponse {
+  success: boolean
+  message: string
+  data: LoginData
+}
+
+
+
 export interface VerifyOtpRequest {
   email: string;
   otp: string;
