@@ -4,6 +4,7 @@ import type {
   RegisterResponse,
   LoginRequest,
   LoginResponse,
+  LogoutResponse,
   VerifyOtpRequest,
   VerifyOtpResponse,
 } from "../types/auth";
@@ -26,8 +27,16 @@ export const loginUser = async (data: LoginRequest) => {
 export const verifyOtp = async (data: VerifyOtpRequest) => {
   const response = await api.post<VerifyOtpResponse>(
     "/auth/verifyOtp",
-    data
+    data,
   );
-
   return response.data;
 };
+
+
+export const logout = async ()=> {
+  const response = await api.post<LogoutResponse>(
+    "/auth/logout",
+  );
+  return response.data;
+}
+

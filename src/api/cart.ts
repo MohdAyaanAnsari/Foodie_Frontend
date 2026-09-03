@@ -21,11 +21,10 @@ export const addToCart = async (
 
 
 export const getCart = async (
-  userId: number
 ): Promise<CartResponse> => {
 
   const response = await api.get<CartResponse>(
-    `/carts/${userId}`
+    `/carts/getCart`
   );
 
   return response.data;
