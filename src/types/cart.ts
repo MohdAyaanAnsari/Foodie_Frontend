@@ -1,5 +1,4 @@
 export interface AddToCartPayload {
-  user_id: number;
   dish_id: number;
   quantity: number;
 }
