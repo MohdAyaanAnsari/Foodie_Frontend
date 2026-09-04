@@ -20,6 +20,7 @@ import { Route as PublicAboutRouteImport } from './routes/public/About'
 import { Route as PublicBookATableRouteImport } from './routes/public/BookATable'
 import { Route as PublicCartRouteImport } from './routes/public/Cart'
 import { Route as PublicMenuRouteImport } from './routes/public/Menu'
+import { Route as PublicProfileRouteImport } from './routes/public/profile'
 import { Route as PublicDishesMenuRouteImport } from './routes/public/dishes/$menu'
 
 const IndexRoute = IndexRouteImport.update({
@@ -77,6 +78,11 @@ const PublicMenuRoute = PublicMenuRouteImport.update({
   path: '/Menu',
   getParentRoute: () => PublicRouteRoute,
 } as any)
+const PublicProfileRoute = PublicProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
 const PublicDishesMenuRoute = PublicDishesMenuRouteImport.update({
   id: '/dishes/$menu',
   path: '/dishes/$menu',
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/public/BookATable': typeof PublicBookATableRoute
   '/public/Cart': typeof PublicCartRoute
   '/public/Menu': typeof PublicMenuRoute
+  '/public/profile': typeof PublicProfileRoute
   '/public/': typeof PublicIndexRoute
   '/public/dishes/$menu': typeof PublicDishesMenuRoute
 }
@@ -107,6 +114,7 @@ export interface FileRoutesByTo {
   '/public/BookATable': typeof PublicBookATableRoute
   '/public/Cart': typeof PublicCartRoute
   '/public/Menu': typeof PublicMenuRoute
+  '/public/profile': typeof PublicProfileRoute
   '/public': typeof PublicIndexRoute
   '/public/dishes/$menu': typeof PublicDishesMenuRoute
 }
@@ -122,6 +130,7 @@ export interface FileRoutesById {
   '/public/BookATable': typeof PublicBookATableRoute
   '/public/Cart': typeof PublicCartRoute
   '/public/Menu': typeof PublicMenuRoute
+  '/public/profile': typeof PublicProfileRoute
   '/public/': typeof PublicIndexRoute
   '/public/dishes/$menu': typeof PublicDishesMenuRoute
 }
@@ -138,6 +147,7 @@ export interface FileRouteTypes {
     | '/public/BookATable'
     | '/public/Cart'
     | '/public/Menu'
+    | '/public/profile'
     | '/public/'
     | '/public/dishes/$menu'
   fileRoutesByTo: FileRoutesByTo
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/public/BookATable'
     | '/public/Cart'
     | '/public/Menu'
+    | '/public/profile'
     | '/public'
     | '/public/dishes/$menu'
   id:
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/public/BookATable'
     | '/public/Cart'
     | '/public/Menu'
+    | '/public/profile'
     | '/public/'
     | '/public/dishes/$menu'
   fileRoutesById: FileRoutesById
@@ -254,6 +266,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicMenuRouteImport
       parentRoute: typeof PublicRouteRoute
     }
+    '/public/profile': {
+      id: '/public/profile'
+      path: '/profile'
+      fullPath: '/public/profile'
+      preLoaderRoute: typeof PublicProfileRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
     '/public/dishes/$menu': {
       id: '/public/dishes/$menu'
       path: '/dishes/$menu'
@@ -285,6 +304,7 @@ interface PublicRouteRouteChildren {
   PublicBookATableRoute: typeof PublicBookATableRoute
   PublicCartRoute: typeof PublicCartRoute
   PublicMenuRoute: typeof PublicMenuRoute
+  PublicProfileRoute: typeof PublicProfileRoute
   PublicIndexRoute: typeof PublicIndexRoute
   PublicDishesMenuRoute: typeof PublicDishesMenuRoute
 }
@@ -294,6 +314,7 @@ const PublicRouteRouteChildren: PublicRouteRouteChildren = {
   PublicBookATableRoute: PublicBookATableRoute,
   PublicCartRoute: PublicCartRoute,
   PublicMenuRoute: PublicMenuRoute,
+  PublicProfileRoute: PublicProfileRoute,
   PublicIndexRoute: PublicIndexRoute,
   PublicDishesMenuRoute: PublicDishesMenuRoute,
 }
