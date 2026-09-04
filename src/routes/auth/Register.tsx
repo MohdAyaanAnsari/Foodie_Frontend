@@ -8,6 +8,8 @@ export const Route = createFileRoute('/auth/Register')({ component: Register })
 
 
 
+
+
 // TypeScript-safe Animation Variants
 const containerVariants: Variants = {
   hidden: { opacity: 0, scale: 0.96, y: 15 },
@@ -51,9 +53,78 @@ function Register() {
     message: '',
   })
   const [loading, setLoading] = useState(false);
+  const [errors, setErrors] = useState({
+    fullName: '',
+    phone: '',
+    email: '',
+    dob: '',
+  })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value })
+    const { name, value } = e.target
+
+    if (name === 'phone') {
+      // Allow only digits and max 10 characters
+      const phone = value.replace(/\D/g, '').slice(0, 10)
+
+      setFormData((prev) => ({
+        ...prev,
+        phone,
+      }))
+      return
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }))
+  }
+
+  const validateForm = () => {
+    const newErrors = {
+      fullName: '',
+      phone: '',
+      email: '',
+      dob: '',
+    }
+
+    let valid = true
+
+    if (!formData.fullName.trim()) {
+      newErrors.fullName = 'Full name is required'
+      valid = false
+    } else if (formData.fullName.trim().length < 3) {
+      newErrors.fullName = 'Enter a valid full name'
+      valid = false
+    }
+
+    if (!/^\d{10}$/.test(formData.phone)) {
+      newErrors.phone = 'Phone number must be exactly 10 digits'
+      valid = false
+    }
+
+    if (
+      !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email)
+    ) {
+      newErrors.email = 'Enter a valid email address'
+      valid = false
+    }
+
+    if (!formData.dob) {
+      newErrors.dob = 'Date of birth is required'
+      valid = false
+    } else {
+      const dob = new Date(formData.dob)
+      const today = new Date()
+
+      if (dob > today) {
+        newErrors.dob = 'Date of birth cannot be in the future'
+        valid = false
+      }
+    }
+
+    setErrors(newErrors)
+    return valid
   }
 
   const handleSendOtp = async (e: React.FormEvent) => {
@@ -137,6 +208,9 @@ function Register() {
                 placeholder="John Doe"
                 className="bg-transparent border border-white px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-white transition-all text-sm"
               />
+              {errors.fullName && (
+                <p className="text-red-500 text-xs mt-1">{errors.fullName}</p>
+              )}
             </motion.div>
 
             {/* Phone Number */}
@@ -151,9 +225,17 @@ function Register() {
                 required
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="+1 (555) 000-0000"
+                placeholder="9876543210"
+                maxLength={10}
+                inputMode="numeric"
+                pattern="[0-9]{10}"
                 className="bg-transparent border border-white px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-white transition-all text-sm"
               />
+
+              {errors.phone && (
+                <p className="text-red-500 text-xs mt-1">{errors.phone}</p>
+              )}
+
             </motion.div>
 
             {/* Email Address */}
@@ -171,6 +253,9 @@ function Register() {
                 placeholder="you@example.com"
                 className="bg-transparent border border-white px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-white transition-all text-sm"
               />
+              {errors.email && (
+                <p className="text-red-500 text-xs mt-1">{errors.email}</p>
+              )}
             </motion.div>
 
             {/* Date of Birth */}
@@ -187,6 +272,9 @@ function Register() {
                 onChange={handleChange}
                 className="bg-transparent border border-white px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-white transition-all text-sm scheme-dark"
               />
+              {errors.dob && (
+                <p className="text-red-500 text-xs mt-1">{errors.dob}</p>
+              )}
             </motion.div>
           </div>
 
@@ -224,8 +312,8 @@ function Register() {
           >
             <div
               className={`mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border text-2xl ${popup.type === 'success'
-                  ? 'border-green-500 text-green-400'
-                  : 'border-red-500 text-red-400'
+                ? 'border-green-500 text-green-400'
+                : 'border-red-500 text-red-400'
                 }`}
             >
               {popup.type === 'success' ? '✓' : '✕'}
