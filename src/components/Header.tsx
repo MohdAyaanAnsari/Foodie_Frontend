@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { Menu, X, ShoppingCart } from 'lucide-react'
+import { Menu, X, ShoppingCart, UserCircle } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { type Variants } from 'framer-motion'
+import useAuth from "../hooks/useAuth";
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false)
-  const toggleSidebar = () => setIsOpen(!isOpen)
+  const [isOpen, setIsOpen] = useState(false);
+  const toggleSidebar = () => setIsOpen(!isOpen);
+
+  const { user, isAuthenticated, loading } = useAuth();
 
   const navigate = useNavigate();
 
@@ -33,49 +36,49 @@ export default function Header() {
 
   // Mobile Menu Stagger Variants
   const sidebarVariants: Variants = {
-  closed: {
-    x: "100%",
-    transition: {
-      type: "spring",
-      stiffness: 400,
-      damping: 40,
-      staggerChildren: 0.05,
-      staggerDirection: -1
-    }
-  },
-  open: {
-    x: 0,
-    transition: {
-      type: "spring",
-      stiffness: 400,
-      damping: 40,
-      staggerChildren: 0.07,
-      delayChildren: 0.1
+    closed: {
+      x: "100%",
+      transition: {
+        type: "spring",
+        stiffness: 400,
+        damping: 40,
+        staggerChildren: 0.05,
+        staggerDirection: -1
+      }
+    },
+    open: {
+      x: 0,
+      transition: {
+        type: "spring",
+        stiffness: 400,
+        damping: 40,
+        staggerChildren: 0.07,
+        delayChildren: 0.1
+      }
     }
   }
-}
 
-const menuItemVariants: Variants = {
-  closed: { opacity: 0, x: 20 },
-  open: { opacity: 1, x: 0 }
-}
+  const menuItemVariants: Variants = {
+    closed: { opacity: 0, x: 20 },
+    open: { opacity: 1, x: 0 }
+  }
 
   return (
     <>
-      <motion.header 
+      <motion.header
         initial={{ y: -50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
         className="sticky top-0 z-50 bg-black text-white px-8 backdrop-blur-lg border-b border-white/10"
       >
         <nav className="page-wrap flex items-center justify-between py-3 sm:py-4">
-          <motion.h2 
+          <motion.h2
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="m-0 text-base font-semibold tracking-tight cursor-pointer"
-            onClick={()=> navigate({to: '/'})}
+            onClick={() => navigate({ to: '/' })}
           >
-            <img src="/foodie.png" alt="" width={80}/>
+            <img src="/foodie.png" alt="" width={80} />
           </motion.h2>
 
           {/* Desktop Menu */}
@@ -103,11 +106,30 @@ const menuItemVariants: Variants = {
               <ShoppingCart size={24} />
             </motion.button>
 
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Link to="/auth/Register" className="px-4 py-2 bg-white text-black rounded font-medium hover:bg-gray-200 transition">
-                Register
-              </Link>
-            </motion.div>
+            {!loading && (
+              isAuthenticated ? (
+                <motion.button
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                  onClick={() => navigate({ to: "/public/profile" })}
+                  className="cursor-pointer p-1 hover:bg-white/10 rounded-md transition"
+                  aria-label="Profile"
+                >
+                  <UserCircle size={26} />
+                </motion.button>
+              ) : (
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  <Link
+                    to="/auth/Register"
+                    className="px-4 py-2 bg-white text-black rounded font-medium hover:bg-gray-200 transition"
+                  >
+                    Register
+                  </Link>
+                </motion.div>
+              )
+            )}
+
+
           </div>
 
           {/* Mobile Navigation Icons */}
@@ -167,9 +189,9 @@ const menuItemVariants: Variants = {
               <div className="flex flex-col p-6 gap-8">
                 <div className="flex justify-between items-center">
                   <span className="text-white font-bold text-xl">Menu</span>
-                  <motion.button 
+                  <motion.button
                     whileTap={{ scale: 0.9 }}
-                    onClick={() => setIsOpen(false)} 
+                    onClick={() => setIsOpen(false)}
                     className="text-gray-400 hover:text-white cursor-pointer"
                   >
                     <X size={24} />
