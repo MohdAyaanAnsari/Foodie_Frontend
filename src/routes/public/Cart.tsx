@@ -5,7 +5,7 @@ import { getCart } from "@/api/cart";
 import { type CartItem } from "#/types/cart";
 import CartControls from "#/components/cartControls";
 import useAuth from "@/hooks/useAuth";
-import LoginRequired from "../../components/loginRequired";
+import LoginRequired from "../../components/LoginRequired";
 
 export const Route = createFileRoute("/public/Cart")({
   component: Cart,
