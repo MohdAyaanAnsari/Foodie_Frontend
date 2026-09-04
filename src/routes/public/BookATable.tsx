@@ -5,7 +5,7 @@ import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { searchAvailableTables } from "@/api/table";
 import type { RestaurantTable } from "@/types/table";
 import useAuth from "@/hooks/useAuth";
-import LoginRequired from "../../components/loginRequired";
+import LoginRequired from "../../components/LoginRequired";
 
 export const Route = createFileRoute("/public/BookATable")({
   component: BookATable,
