@@ -9,7 +9,6 @@ import {
 } from "@/api/cart";
 
 interface CartControlsProps {
-  userId: number;
   dishId: number;
   cartItemId?: number;
   quantity?: number;
@@ -20,7 +19,6 @@ interface CartControlsProps {
 }
 
 export default function CartControls({
-  userId,
   dishId,
   cartItemId,
   quantity = 0,
@@ -49,7 +47,6 @@ export default function CartControls({
       // First Add
       if (!currentCartItemId) {
         const promise = addToCart({
-          user_id: userId,
           dish_id: dishId,
           quantity: 1,
         });
