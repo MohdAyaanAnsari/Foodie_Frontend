@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { motion, type  Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { getCart } from "@/api/cart";
+
+import useAuth from "@/hooks/useAuth";
+import LoginRequired from "../../../components/loginRequired";
 
 import type { Dishes } from "#/types/dishes";
 import type { CartItem } from "#/types/cart";
@@ -44,17 +47,15 @@ const cardVariants: Variants = {
 
 function DishesPage() {
   const { menu } = Route.useParams();
-
-  const userId = 2;
-
+  const { loading: authLoading, isAuthenticated } = useAuth();
   const [dishes, setDishes] = useState<Dishes[]>([]);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(()=>{
+  useEffect(() => {
     document.title = "Menu | Foodie | Taste the Tradition"
-  },[]);
+  }, []);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -70,7 +71,7 @@ function DishesPage() {
 
         const [dishData, cartRes] = await Promise.all([
           apiFunction(),
-          getCart(userId),
+          getCart(),
         ]);
 
         setDishes(dishData);
@@ -86,6 +87,10 @@ function DishesPage() {
     fetchData();
   }, [menu]);
 
+  if (!isAuthenticated) {
+    return <LoginRequired />;
+  }
+
   if (loading)
     return (
       <div className="min-h-screen bg-black text-white p-8">
@@ -98,6 +103,7 @@ function DishesPage() {
         <h1>{error}</h1>
       </div>
     );
+
 
   return (
     <main className="min-h-screen bg-black text-white p-8 md:p-16">
@@ -163,7 +169,6 @@ function DishesPage() {
                 </p>
 
                 <CartControls
-                  userId={userId}
                   dishId={dish.id}
                   cartItemId={cartItem?.cart_item_id}
                   quantity={cartItem?.quantity ?? 0}
@@ -183,11 +188,11 @@ function DishesPage() {
                         return prev.map((item) =>
                           item.dish_id === dish.id
                             ? {
-                                ...item,
-                                quantity: newQty,
-                                total_price:
-                                  item.unit_price * newQty,
-                              }
+                              ...item,
+                              quantity: newQty,
+                              total_price:
+                                item.unit_price * newQty,
+                            }
                             : item
                         );
                       }

@@ -4,6 +4,8 @@ import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { getCart } from "@/api/cart";
 import { type CartItem } from "#/types/cart";
 import CartControls from "#/components/cartControls";
+import useAuth from "@/hooks/useAuth";
+import LoginRequired from "../../components/loginRequired";
 
 export const Route = createFileRoute("/public/Cart")({
   component: Cart,
@@ -50,6 +52,7 @@ function Cart() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const { loading: authLoading, isAuthenticated } = useAuth();
 
   useEffect(() => {
     document.title = "Cart | Foodie | Taste the Tradition"
@@ -80,6 +83,10 @@ function Cart() {
       acc + Number(item.unit_price) * Number(item.quantity),
     0
   );
+
+  if (!isAuthenticated) {
+    return <LoginRequired />;
+  }
 
   if (loading)
     return (
@@ -158,7 +165,6 @@ function Cart() {
                         {/* Quantity Controls */}
                         <div className="mt-2 w-32">
                           <CartControls
-                            userId={2}
                             dishId={item.dish_id}
                             cartItemId={item.cart_item_id}
                             quantity={item.quantity}

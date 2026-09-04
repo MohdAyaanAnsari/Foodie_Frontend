@@ -4,6 +4,8 @@ import { motion, AnimatePresence, type Variants } from "framer-motion";
 
 import { searchAvailableTables } from "@/api/table";
 import type { RestaurantTable } from "@/types/table";
+import useAuth from "@/hooks/useAuth";
+import LoginRequired from "../../components/loginRequired";
 
 export const Route = createFileRoute("/public/BookATable")({
   component: BookATable,
@@ -78,6 +80,8 @@ function BookATable() {
   const [tableType, setTableType] = useState<"Silver" | "Gold" | "VIP">("Silver");
   const [durationMinutes, setDurationMinutes] = useState(120);
 
+
+  const { loading: authLoading, isAuthenticated } = useAuth();
   // -----------------------------
   // Search results
   // -----------------------------
@@ -120,6 +124,10 @@ function BookATable() {
       setLoading(false);
     }
   };
+
+  if (!isAuthenticated) {
+    return <LoginRequired />;
+  }
 
   return (
     <main className="min-h-screen bg-black text-white">
