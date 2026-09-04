@@ -4,7 +4,7 @@ import { motion, type Variants } from "framer-motion";
 import { getCart } from "@/api/cart";
 
 import useAuth from "@/hooks/useAuth";
-import LoginRequired from "../../../components/loginRequired";
+import LoginRequired from "../../../components/LoginRequired";
 
 import type { Dishes } from "#/types/dishes";
 import type { CartItem } from "#/types/cart";
