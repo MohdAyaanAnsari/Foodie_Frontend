@@ -214,15 +214,32 @@ export default function Header() {
                 </nav>
               </div>
 
-              <motion.div variants={menuItemVariants} className="p-6 border-t border-white/10">
-                <Link
-                  to="/auth/Register"
-                  onClick={() => setIsOpen(false)}
-                  className="block text-center w-full py-3 bg-white text-black font-bold rounded-lg hover:bg-gray-200 transition"
-                >
-                  Register
-                </Link>
-              </motion.div>
+
+
+              {!loading && (
+                isAuthenticated ? (
+                  <motion.div variants={menuItemVariants} className="p-6 border-t border-white/10">
+                    <Link
+                      to="/public/profile"
+                      onClick={() => setIsOpen(false)}
+                      className="flex justify-center gap-2 text-center w-full py-3 bg-white text-black font-bold rounded-lg hover:bg-gray-200 transition"
+                    >
+                      <UserCircle size={26} /> Account
+                    </Link>
+                  </motion.div>
+                ) : (
+                  <motion.div variants={menuItemVariants} className="p-6 border-t border-white/10">
+                    <Link
+                      to="/auth/Register"
+                      onClick={() => setIsOpen(false)}
+                      className="block text-center w-full py-3 bg-white text-black font-bold rounded-lg hover:bg-gray-200 transition"
+                    >
+                      Register
+                    </Link>
+                  </motion.div>
+                )
+              )}
+
             </motion.aside>
           </>
         )}

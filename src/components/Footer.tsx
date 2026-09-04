@@ -104,7 +104,7 @@ export default function Footer() {
       {/* Bottom Section: Copyright */}
       <motion.div variants={itemVariants} className="mt-12 text-center text-xs text-gray-400">
         <p className="m-0">
-          &copy; {year} . Design and Developed by Mohd Ayaan Ansari
+          &copy; {year} Foodie. All Rights Reserved.
         </p>
       </motion.div>
     </motion.footer>
