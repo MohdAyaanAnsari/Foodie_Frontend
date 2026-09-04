@@ -64,7 +64,7 @@ function Cart() {
         setLoading(true);
 
         // Hardcoded user ID for testing
-        const res = await getCart(2);
+        const res = await getCart();
 
         setCartItems(res.data);
       } catch (err) {
