@@ -54,8 +54,8 @@ export default function Footer() {
         </motion.div>
 
         <motion.div variants={itemVariants}>
-          <p className="m-0 text-sm text-gray-300">500 Terry Francine Street</p>
-          <p className="m-0 text-sm text-gray-300">San Francisco, CA 94158</p>
+          <p className="m-0 text-sm text-gray-300">Kashipur, Uttarakhand</p>
+          <p className="m-0 text-sm text-gray-300">India, 244713</p>
         </motion.div>
 
         <motion.div variants={itemVariants}>
@@ -104,7 +104,7 @@ export default function Footer() {
       {/* Bottom Section: Copyright */}
       <motion.div variants={itemVariants} className="mt-12 text-center text-xs text-gray-400">
         <p className="m-0">
-          &copy; {year} by Melina. Powered and secured by Wix
+          &copy; {year} . Design and Developed by Mohd Ayaan Ansari
         </p>
       </motion.div>
     </motion.footer>
