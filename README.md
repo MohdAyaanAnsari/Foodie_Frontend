@@ -1,6 +1,7 @@
 <div align="left">
 <div align="center">
 <img width="110" alt="about" src="https://github.com/user-attachments/assets/3f8f5319-74a3-4025-8e09-337f47468342" />
+ 
 ### A modern restaurant ordering & table booking web app
  
 <p>
