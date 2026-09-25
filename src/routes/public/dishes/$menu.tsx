@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion, type Variants } from "framer-motion";
 import { getCart } from "@/api/cart";
 
-import LoginRequired from "../../../components/LoginRequired";
 
 import type { Dishes } from "@/types/dishes";
 import type { CartItem } from "@/types/cart";
