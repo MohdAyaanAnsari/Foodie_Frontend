@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion, type Variants } from "framer-motion";
 import { getCart } from "@/api/cart";
 
-import useAuth from "@/hooks/useAuth";
 import LoginRequired from "../../../components/LoginRequired";
 
 import type { Dishes } from "@/types/dishes";
@@ -47,7 +46,6 @@ const cardVariants: Variants = {
 
 function DishesPage() {
   const { menu } = Route.useParams();
-  const { loading: isAuthenticated } = useAuth();
   const [dishes, setDishes] = useState<Dishes[]>([]);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -69,13 +67,18 @@ function DishesPage() {
           throw new Error("Category API not found");
         }
 
-        const [dishData, cartRes] = await Promise.all([
-          apiFunction(),
-          getCart(),
-        ]);
+        const dishData = await apiFunction();
 
         setDishes(dishData);
-        setCartItems(cartRes.data);
+
+        try {
+          const cartRes = await getCart();
+          setCartItems(cartRes.data);
+        } catch {
+          // User is probably not logged in.
+          // That's okay — dishes should still be visible.
+          setCartItems([]);
+        }
       } catch (err) {
         console.error(err);
         setError("Failed to load dishes");
@@ -87,9 +90,6 @@ function DishesPage() {
     fetchData();
   }, [menu]);
 
-  if (!isAuthenticated) {
-    return <LoginRequired />;
-  }
 
   if (loading)
     return (
