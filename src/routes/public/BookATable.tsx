@@ -1,11 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
-
+import { toast } from "sonner";
 import { searchAvailableTables } from "@/api/table";
 import type { RestaurantTable } from "@/types/table";
-import useAuth from "@/hooks/useAuth";
-import LoginRequired from "../../components/LoginRequired";
 
 export const Route = createFileRoute("/public/BookATable")({
   component: BookATable,
@@ -81,7 +79,6 @@ function BookATable() {
   const [durationMinutes, setDurationMinutes] = useState(120);
 
 
-  const { loading:  isAuthenticated } = useAuth();
   // -----------------------------
   // Search results
   // -----------------------------
@@ -94,12 +91,12 @@ function BookATable() {
   // -----------------------------
   const handleSearch = async () => {
     if (!reservationDate) {
-      alert("Please select a date");
+      toast.error("Please select a date");
       return;
     }
 
     if (!reservationTime) {
-      alert("Please select a time");
+      toast.error("Please select a time");
       return;
     }
 
@@ -116,18 +113,22 @@ function BookATable() {
       });
 
       setTables(response.data);
-    } catch (error) {
-      console.error("Failed to search tables:", error);
+
+    } catch (error: any) {
+      // console.error("Failed to search tables:", error);
+      if (error?.response?.status === 401) {
+        toast.error("Please login to continue");
+        return;
+      }
       setTables([]);
-      alert("Failed to fetch available tables.");
+
+      toast.error("Failed to fetch available tables");
     } finally {
       setLoading(false);
     }
   };
 
-  if (!isAuthenticated) {
-    return <LoginRequired />;
-  }
+
 
   return (
     <main className="min-h-screen bg-black text-white">
