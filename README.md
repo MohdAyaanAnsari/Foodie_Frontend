@@ -1,290 +1,208 @@
-Welcome to your new TanStack app! 
+<div align="left">
+<div align="center">
+<img width="110" alt="about" src="https://github.com/user-attachments/assets/3f8f5319-74a3-4025-8e09-337f47468342" />
+ 
+### A modern restaurant ordering & table booking web app
+ 
+<p>
+  <img src="https://img.shields.io/badge/status-active-2ea44f?style=flat-square" />
+  <img src="https://img.shields.io/badge/license-private-lightgrey?style=flat-square" />
+  <img src="https://img.shields.io/badge/PRs-welcome-blueviolet?style=flat-square" />
+</p>
+<br/>
+<img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind,vitest,npm,git,github&theme=dark" alt="Tech stack icons" />
+</div>
 
-# Getting Started
+---
 
-To run this application:
+##  About
 
-```bash
-npm install
-npm run start
+**Foodie** is a customer-facing restaurant web app where users can browse a dynamic menu, add dishes to their cart, book a table, and manage their profile — all wrapped in a smooth, animated UI. The app uses **TanStack Router's file-based routing** with **code splitting**, a typed **Axios** API layer, and **OTP-based authentication**.
+
+---
+
+##  Features
+
+| | |
+|---|---|
+| 🔐 **Authentication** | Register, login, and OTP verification flow |
+| 🍔 **Dynamic Menu** | Browse dishes by category with live data from the API |
+| 🛒 **Cart System** | Add, update, and manage cart items with reusable cart controls |
+| 📅 **Table Booking** | Search and reserve available restaurant tables in real time |
+| 👤 **Profile Management** | View and manage user profile (auth-protected) |
+| 🎬 **Smooth Animations** | Page and component transitions powered by Framer Motion |
+| 🧭 **File-based Routing** | Auto code-split routes via `@tanstack/router-plugin` |
+| 📱 **Responsive UI** | Mobile-first layout styled with Tailwind CSS v4 |
+
+---
+
+##  Tech Stack
+
+<table>
+<tr>
+<td valign="top" width="50%">
+
+**Core**
+- ⚛️ React 19
+- 🔷 TypeScript
+- ⚡ Vite 7
+- 🧭 TanStack Router (file-based)
+- 🎨 Tailwind CSS v4
+
+</td>
+<td valign="top" width="50%">
+
+**Supporting Libraries**
+- 🌐 Axios — API requests
+- 🎬 Framer Motion — animations
+- 🎯 Lucide React / React Icons / Heroicons
+- 🔔 Sonner — toast notifications
+- 🧪 Vitest + Testing Library — testing
+
+</td>
+</tr>
+</table>
+
+---
+
+##  Project Structure
+
+```
+Foodie_Frontend-main/
+├── public/                    # Static assets (images, favicon)
+├── src/
+│   ├── api/                   # Axios API modules
+│   │   ├── auth.ts            # Login, register, OTP
+│   │   ├── base.ts            # Axios instance & base config
+│   │   ├── cart.ts            # Cart endpoints
+│   │   ├── category.ts        # Menu categories
+│   │   ├── dishes.ts          # Dish/menu endpoints
+│   │   └── table.ts           # Table booking endpoints
+│   │
+│   ├── components/            # Shared UI components
+│   │   ├── Header.tsx
+│   │   ├── Footer.tsx
+│   │   ├── LoginRequired.tsx
+│   │   └── cartControls.tsx
+│   │
+│   ├── hooks/                  # Custom React hooks
+│   │   └── useAuth.ts
+│   │
+│   ├── routes/                 # File-based routes (TanStack Router)
+│   │   ├── __root.tsx
+│   │   ├── index.tsx
+│   │   ├── auth/                # /auth — login, register, OTP
+│   │   └── public/              # /public — menu, cart, booking, profile
+│   │       └── dishes/$menu.tsx # Dynamic dish detail route
+│   │
+│   ├── types/                   # TypeScript type definitions
+│   ├── utils/                   # Helpers (e.g. auth checker)
+│   ├── styles.css
+│   └── main.tsx                  # App entry point
+│
+├── vite.config.ts
+├── tsconfig.json
+└── package.json
 ```
 
-# Building For Production
+---
 
-To build this application for production:
+##  Getting Started
+
+### Prerequisites
+
+- **Node.js** ≥ 18
+- **npm**, **bun**, or your preferred package manager
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <your-repo-url>
+cd Foodie_Frontend-main
+
+# Install dependencies
+npm install
+```
+
+### Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+VITE_API_URL=https://your-backend-api-url.com
+```
+
+### Run the Dev Server
+
+```bash
+npm run dev
+```
+
+The app will be available at **http://localhost:3000**
+
+### Build for Production
 
 ```bash
 npm run build
 ```
 
-## Testing
+### Preview the Production Build
 
-This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
+```bash
+npm run preview
+```
+
+### Run Tests
 
 ```bash
 npm run test
 ```
 
-## Styling
+---
 
-This project uses CSS for styling.
+##  Routing Overview
 
+This project uses **TanStack Router's file-based routing** with `autoCodeSplitting` enabled, meaning each route is automatically split into its own JS chunk.
 
+| Route | Description |
+|---|---|
+| `/` | Landing / home page |
+| `/public` | Public layout (Header + Footer wrapper) |
+| `/public/Menu` | Browse the dish menu |
+| `/public/dishes/$menu` | Dynamic dish detail page |
+| `/public/Cart` | Shopping cart |
+| `/public/BookATable` | Table availability & booking |
+| `/public/About` | About the restaurant |
+| `/public/profile` | User profile (auth-protected) |
+| `/auth/login` | Login |
+| `/auth/Register` | Sign up |
+| `/auth/verifyOtp` | OTP verification |
 
+> ⚠️ **Deployment note:** Since this is a client-side rendered SPA, make sure your hosting platform is configured with a **fallback rewrite to `index.html`** for all unmatched routes (e.g. Appwrite Sites → set **Fallback file** to `index.html`, Vercel → `vercel.json` rewrite, Netlify → `_redirects`). Without this, refreshing on any non-root route will 404.
 
-## Routing
-This project uses [TanStack Router](https://tanstack.com/router). The initial setup is a file based router. Which means that the routes are managed as files in `src/routes`.
+---
 
-### Adding A Route
+##  Contributing
 
-To add a new route to your application just add another a new file in the `./src/routes` directory.
+Contributions are welcome! Feel free to open an issue or submit a pull request.
 
-TanStack will automatically generate the content of the route file for you.
+1. Fork the repo
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-Now that you have two routes you can use a `Link` component to navigate between them.
+---
 
-### Adding Links
+## License
 
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
+This project is private and intended for personal/organizational use.
 
-```tsx
-import { Link } from "@tanstack/react-router";
-```
+---
 
-Then anywhere in your JSX you can use it like so:
+<div align="center">
 
-```tsx
-<Link to="/about">About</Link>
-```
+Made with ❤️ and 🍜 using React + TanStack Router
 
-This will create a link that will navigate to the `/about` route.
-
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
-
-### Using A Layout
-
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you use the `<Outlet />` component.
-
-Here is an example layout that includes a header:
-
-```tsx
-import { Outlet, createRootRoute } from '@tanstack/react-router'
-import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
-
-import { Link } from "@tanstack/react-router";
-
-export const Route = createRootRoute({
-  component: () => (
-    <>
-      <header>
-        <nav>
-          <Link to="/">Home</Link>
-          <Link to="/about">About</Link>
-        </nav>
-      </header>
-      <Outlet />
-      <TanStackRouterDevtools />
-    </>
-  ),
-})
-```
-
-The `<TanStackRouterDevtools />` component is not required so you can remove it if you don't want it in your layout.
-
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
-
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-const peopleRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/people",
-  loader: async () => {
-    const response = await fetch("https://swapi.dev/api/people");
-    return response.json() as Promise<{
-      results: {
-        name: string;
-      }[];
-    }>;
-  },
-  component: () => {
-    const data = peopleRoute.useLoaderData();
-    return (
-      <ul>
-        {data.results.map((person) => (
-          <li key={person.name}>{person.name}</li>
-        ))}
-      </ul>
-    );
-  },
-});
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-### React-Query
-
-React-Query is an excellent addition or alternative to route loading and integrating it into you application is a breeze.
-
-First add your dependencies:
-
-```bash
-npm install @tanstack/react-query @tanstack/react-query-devtools
-```
-
-Next we'll need to create a query client and provider. We recommend putting those in `main.tsx`.
-
-```tsx
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
-// ...
-
-const queryClient = new QueryClient();
-
-// ...
-
-if (!rootElement.innerHTML) {
-  const root = ReactDOM.createRoot(rootElement);
-
-  root.render(
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>
-  );
-}
-```
-
-You can also add TanStack Query Devtools to the root route (optional).
-
-```tsx
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-
-const rootRoute = createRootRoute({
-  component: () => (
-    <>
-      <Outlet />
-      <ReactQueryDevtools buttonPosition="top-right" />
-      <TanStackRouterDevtools />
-    </>
-  ),
-});
-```
-
-Now you can use `useQuery` to fetch your data.
-
-```tsx
-import { useQuery } from "@tanstack/react-query";
-
-import "./App.css";
-
-function App() {
-  const { data } = useQuery({
-    queryKey: ["people"],
-    queryFn: () =>
-      fetch("https://swapi.dev/api/people")
-        .then((res) => res.json())
-        .then((data) => data.results as { name: string }[]),
-    initialData: [],
-  });
-
-  return (
-    <div>
-      <ul>
-        {data.map((person) => (
-          <li key={person.name}>{person.name}</li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-export default App;
-```
-
-You can find out everything you need to know on how to use React-Query in the [React-Query documentation](https://tanstack.com/query/latest/docs/framework/react/overview).
-
-## State Management
-
-Another common requirement for React applications is state management. There are many options for state management in React. TanStack Store provides a great starting point for your project.
-
-First you need to add TanStack Store as a dependency:
-
-```bash
-npm install @tanstack/store
-```
-
-Now let's create a simple counter in the `src/App.tsx` file as a demonstration.
-
-```tsx
-import { useStore } from "@tanstack/react-store";
-import { Store } from "@tanstack/store";
-import "./App.css";
-
-const countStore = new Store(0);
-
-function App() {
-  const count = useStore(countStore);
-  return (
-    <div>
-      <button onClick={() => countStore.setState((n) => n + 1)}>
-        Increment - {count}
-      </button>
-    </div>
-  );
-}
-
-export default App;
-```
-
-One of the many nice features of TanStack Store is the ability to derive state from other state. That derived state will update when the base state updates.
-
-Let's check this out by doubling the count using derived state.
-
-```tsx
-import { useStore } from "@tanstack/react-store";
-import { Store, Derived } from "@tanstack/store";
-import "./App.css";
-
-const countStore = new Store(0);
-
-const doubledStore = new Derived({
-  fn: () => countStore.state * 2,
-  deps: [countStore],
-});
-doubledStore.mount();
-
-function App() {
-  const count = useStore(countStore);
-  const doubledCount = useStore(doubledStore);
-
-  return (
-    <div>
-      <button onClick={() => countStore.setState((n) => n + 1)}>
-        Increment - {count}
-      </button>
-      <div>Doubled - {doubledCount}</div>
-    </div>
-  );
-}
-
-export default App;
-```
-
-We use the `Derived` class to create a new store that is derived from another store. The `Derived` class has a `mount` method that will start the derived store updating.
-
-Once we've created the derived store we can use it in the `App` component just like we would any other store using the `useStore` hook.
-
-You can find out everything you need to know on how to use TanStack Store in the [TanStack Store documentation](https://tanstack.com/store/latest).
-
-# Demo files
-
-Files prefixed with `demo` can be safely deleted. They are there to provide a starting point for you to play around with the features you've installed.
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
+</div>
