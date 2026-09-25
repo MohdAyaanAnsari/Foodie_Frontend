@@ -87,14 +87,25 @@ export default function CartControls({
         {
           loading: "Increasing quantity...",
           success: "Quantity increased",
-          error: "Failed to update quantity",
+          error: (error) =>
+            error?.response?.status === 401
+              ? "Please login to update your cart"
+              : "Failed to update quantity",
         }
       );
 
       setQty(newQty);
       onChange?.(newQty, currentCartItemId);
-    } catch (error) {
-      console.error(error);
+    } catch (error: any) {
+      // console.error("ADD TO CART ERROR:", error);
+
+      if (error?.response?.status === 401) {
+        toast.error("Please login to continue");
+        return;
+      }
+
+      toast.error("Failed to add dish");
+
     } finally {
       setLoading(false);
     }
