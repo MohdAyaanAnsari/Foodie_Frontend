@@ -1,73 +1,65 @@
-<div align="left">
-<div align="center">
-<img width="110" alt="about" src="https://github.com/user-attachments/assets/3f8f5319-74a3-4025-8e09-337f47468342" />
- 
-### A modern restaurant ordering & table booking web app
- 
-<p>
-  <img src="https://img.shields.io/badge/status-active-2ea44f?style=flat-square" />
-  <img src="https://img.shields.io/badge/license-private-lightgrey?style=flat-square" />
-  <img src="https://img.shields.io/badge/PRs-welcome-blueviolet?style=flat-square" />
-</p>
-<br/>
-<img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind,vitest,npm,git,github&theme=dark" alt="Tech stack icons" />
-</div>
+# Foodie — Frontend
+
+A modern restaurant ordering and table booking web app built with **React 19**, **TypeScript**, **Vite 7**, **TanStack Router**, and **Tailwind CSS v4**.
+
+- **Live Demo:** `https://foodie.appwrite.network`
+- **Repository:** `https://github.com/MohdAyaanAnsari/Foodie_Frontend`
 
 ---
 
-##  About
+## About
 
-**Foodie** is a customer-facing restaurant web app where users can browse a dynamic menu, add dishes to their cart, book a table, and manage their profile — all wrapped in a smooth, animated UI. The app uses **TanStack Router's file-based routing** with **code splitting**, a typed **Axios** API layer, and **OTP-based authentication**.
-
----
-
-##  Features
-
-| | |
-|---|---|
-| 🔐 **Authentication** | Register, login, and OTP verification flow |
-| 🍔 **Dynamic Menu** | Browse dishes by category with live data from the API |
-| 🛒 **Cart System** | Add, update, and manage cart items with reusable cart controls |
-| 📅 **Table Booking** | Search and reserve available restaurant tables in real time |
-| 👤 **Profile Management** | View and manage user profile (auth-protected) |
-| 🎬 **Smooth Animations** | Page and component transitions powered by Framer Motion |
-| 🧭 **File-based Routing** | Auto code-split routes via `@tanstack/router-plugin` |
-| 📱 **Responsive UI** | Mobile-first layout styled with Tailwind CSS v4 |
+**Foodie** is a customer-facing restaurant web app where users can browse a dynamic menu, add dishes to their cart, book a table, and manage their profile — all wrapped in a smooth, animated UI. The app uses **TanStack Router's file-based routing** with **automatic code splitting**, a typed **Axios** API layer, and **OTP-based authentication**.
 
 ---
 
-##  Tech Stack
+## Architecture
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
-**Core**
-- ⚛️ React 19
-- 🔷 TypeScript
-- ⚡ Vite 7
-- 🧭 TanStack Router (file-based)
-- 🎨 Tailwind CSS v4
-
-</td>
-<td valign="top" width="50%">
-
-**Supporting Libraries**
-- 🌐 Axios — API requests
-- 🎬 Framer Motion — animations
-- 🎯 Lucide React / React Icons / Heroicons
-- 🔔 Sonner — toast notifications
-- 🧪 Vitest + Testing Library — testing
-
-</td>
-</tr>
-</table>
-
----
-
-##  Project Structure
-
+```text
+Browser (React 19 + TanStack Router + Framer Motion)
+                        │
+                        ▼
+     Typed Axios Client (src/api/*.ts)
+                        │
+                        ▼
+      Backend API (VITE_API_URL)
 ```
+
+---
+
+## Features
+
+| Feature | Description |
+| :--- | :--- |
+| **Authentication** | Register, login, and OTP verification flow |
+| **Dynamic Menu** | Browse dishes by category with live data from the API |
+| **Cart System** | Add, update, and manage cart items with reusable cart controls |
+| **Table Booking** | Search and reserve available restaurant tables in real time |
+| **Profile Management** | View and manage user profile (auth-protected) |
+| **Smooth Animations** | Page and component transitions powered by Framer Motion |
+| **File-based Routing** | Auto code-split routes via `@tanstack/router-plugin` |
+| **Responsive UI** | Mobile-first layout styled with Tailwind CSS v4 |
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Core** | React 19, TypeScript, Vite 7 |
+| **Routing** | TanStack Router (file-based) |
+| **Styling** | Tailwind CSS v4 |
+| **HTTP Client** | Axios |
+| **Animations** | Framer Motion |
+| **Icons** | Lucide React, React Icons, Heroicons |
+| **Notifications** | Sonner |
+| **Testing** | Vitest, Testing Library |
+
+---
+
+## Project Structure
+
+```text
 Foodie_Frontend-main/
 ├── public/                    # Static assets (images, favicon)
 ├── src/
@@ -78,28 +70,23 @@ Foodie_Frontend-main/
 │   │   ├── category.ts        # Menu categories
 │   │   ├── dishes.ts          # Dish/menu endpoints
 │   │   └── table.ts           # Table booking endpoints
-│   │
 │   ├── components/            # Shared UI components
 │   │   ├── Header.tsx
 │   │   ├── Footer.tsx
 │   │   ├── LoginRequired.tsx
 │   │   └── cartControls.tsx
-│   │
-│   ├── hooks/                  # Custom React hooks
+│   ├── hooks/                 # Custom React hooks
 │   │   └── useAuth.ts
-│   │
-│   ├── routes/                 # File-based routes (TanStack Router)
+│   ├── routes/                # File-based routes (TanStack Router)
 │   │   ├── __root.tsx
 │   │   ├── index.tsx
-│   │   ├── auth/                # /auth — login, register, OTP
-│   │   └── public/              # /public — menu, cart, booking, profile
-│   │       └── dishes/$menu.tsx # Dynamic dish detail route
-│   │
-│   ├── types/                   # TypeScript type definitions
-│   ├── utils/                   # Helpers (e.g. auth checker)
+│   │   ├── auth/              # /auth — login, register, OTP
+│   │   └── public/            # /public — menu, cart, booking, profile
+│   │       └── dishes/$menu.tsx
+│   ├── types/                 # TypeScript type definitions
+│   ├── utils/                 # Helpers (e.g. auth checker)
 │   ├── styles.css
-│   └── main.tsx                  # App entry point
-│
+│   └── main.tsx               # App entry point
 ├── vite.config.ts
 ├── tsconfig.json
 └── package.json
@@ -107,21 +94,18 @@ Foodie_Frontend-main/
 
 ---
 
-##  Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- **Node.js** ≥ 18
+- **Node.js** 18+
 - **npm**, **bun**, or your preferred package manager
 
 ### Installation
 
 ```bash
-# Clone the repository
-git clone <your-repo-url>
-cd Foodie_Frontend-main
-
-# Install dependencies
+git clone https://github.com/MohdAyaanAnsari/Foodie_Frontend.git
+cd Foodie_Frontend
 npm install
 ```
 
@@ -139,34 +123,24 @@ VITE_API_URL=https://your-backend-api-url.com
 npm run dev
 ```
 
-The app will be available at **http://localhost:3000**
+The app will be available at `http://localhost:3000`.
 
-### Build for Production
-
-```bash
-npm run build
-```
-
-### Preview the Production Build
+### Build & Test
 
 ```bash
-npm run preview
-```
-
-### Run Tests
-
-```bash
-npm run test
+npm run build      # Production build
+npm run preview    # Preview production build
+npm run test       # Run tests with Vitest
 ```
 
 ---
 
-##  Routing Overview
+## Routing Overview
 
 This project uses **TanStack Router's file-based routing** with `autoCodeSplitting` enabled, meaning each route is automatically split into its own JS chunk.
 
 | Route | Description |
-|---|---|
+| :--- | :--- |
 | `/` | Landing / home page |
 | `/public` | Public layout (Header + Footer wrapper) |
 | `/public/Menu` | Browse the dish menu |
@@ -179,17 +153,15 @@ This project uses **TanStack Router's file-based routing** with `autoCodeSplitti
 | `/auth/Register` | Sign up |
 | `/auth/verifyOtp` | OTP verification |
 
-> ⚠️ **Deployment note:** Since this is a client-side rendered SPA, make sure your hosting platform is configured with a **fallback rewrite to `index.html`** for all unmatched routes (e.g. Appwrite Sites → set **Fallback file** to `index.html`, Vercel → `vercel.json` rewrite, Netlify → `_redirects`). Without this, refreshing on any non-root route will 404.
+> **Deployment note:** Since this is a client-side rendered SPA, configure your hosting platform with a **fallback rewrite to `index.html`** for all unmatched routes (Appwrite Sites: set **Fallback file** to `index.html`; Vercel: `vercel.json` rewrite; Netlify: `_redirects`). Without this, refreshing on any non-root route will return a 404.
 
 ---
 
-##  Contributing
-
-Contributions are welcome! Feel free to open an issue or submit a pull request.
+## Contributing
 
 1. Fork the repo
 2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
+3. Commit your changes (`git commit -m 'feat: add amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
@@ -198,11 +170,3 @@ Contributions are welcome! Feel free to open an issue or submit a pull request.
 ## License
 
 This project is private and intended for personal/organizational use.
-
----
-
-<div align="center">
-
-Made with ❤️ and 🍜 using React + TanStack Router
-
-</div>
